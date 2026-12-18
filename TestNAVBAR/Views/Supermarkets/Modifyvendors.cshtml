@@ -1,0 +1,62 @@
+﻿
+
+
+
+<h4 class="content-wrapper" style="padding-bottom:10px">Modify vendor: @ViewData["id"]</h4>
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to modify the Users? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>SuperMarket</legend>
+            
+            <p>
+
+
+                <label>Vendor Name</label>
+                @Html.TextBox("vendorname", @Session["vendorname"])
+                <label></label>
+            </p>
+            
+            <p>
+                <br></br>
+                <input name="Approve" type="submit" value="Edit" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+
+
+}
+

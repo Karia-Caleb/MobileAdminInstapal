@@ -1,0 +1,1534 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5B6C854F-8714-433A-8E7B-77F60EFF2F8B}</ProjectGuid>
+    <ProjectTypeGuids>{E3E379DF-F4C6-4180-9B81-6769533ABE47};{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>TestNAVBAR</RootNamespace>
+    <AssemblyName>TestNAVBAR</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>false</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <MvcProjectUpgradeChecked>true</MvcProjectUpgradeChecked>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>4.0</OldToolsVersion>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <IncludeIisSettings>true</IncludeIisSettings>
+    <FilesToIncludeForPublish>OnlyFilesToRunTheApp</FilesToIncludeForPublish>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <FilesToIncludeForPublish>OnlyFilesToRunTheApp</FilesToIncludeForPublish>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AjaxControlToolkit">
+      <HintPath>..\BusinessLogic\bin\AjaxControlToolkit.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime, Version=3.3.1.7705, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.1.0\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.ReportAppServer.Controllers, Version=13.0.4000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=AMD64">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>..\..\..\..\..\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win64_x64\dotnet\CrystalDecisions.ReportAppServer.Controllers.dll</HintPath>
+    </Reference>
+    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Shared, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="CrystalDecisions.Web, Version=13.0.2000.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
+    <Reference Include="DotNetOpenAuth.AspNet, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetOpenAuth.AspNet.4.0.3.12163\lib\net40-full\DotNetOpenAuth.AspNet.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.Core, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetOpenAuth.Core.4.0.3.12163\lib\net40-full\DotNetOpenAuth.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OAuth, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetOpenAuth.OAuth.Core.4.0.3.12163\lib\net40-full\DotNetOpenAuth.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OAuth.Consumer, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetOpenAuth.OAuth.Consumer.4.0.3.12163\lib\net40-full\DotNetOpenAuth.OAuth.Consumer.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OpenId, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetOpenAuth.OpenId.Core.4.0.3.12163\lib\net40-full\DotNetOpenAuth.OpenId.dll</HintPath>
+    </Reference>
+    <Reference Include="DotNetOpenAuth.OpenId.RelyingParty, Version=4.0.0.0, Culture=neutral, PublicKeyToken=2780ccd10d57b246, processorArchitecture=MSIL">
+      <HintPath>..\packages\DotNetOpenAuth.OpenId.RelyingParty.4.0.3.12163\lib\net40-full\DotNetOpenAuth.OpenId.RelyingParty.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.5.0.0\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebHelpers.3.3.0\lib\net45\Microsoft.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebPages.OAuth, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.OAuth.2.0.30506.0\lib\net40\Microsoft.Web.WebPages.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.4.0.20710.0\lib\net40\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.4.0.20710.0\lib\net40\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.4.0.20710.0\lib\net40\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.0.0\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Net.Http">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Net.Http.2.0.20710.0\lib\net40\System.Net.Http.WebRequest.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.1.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="WebMatrix.Data, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.Data.3.3.0\lib\net45\WebMatrix.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="WebMatrix.WebData, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.WebData.3.3.0\lib\net45\WebMatrix.WebData.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Africa.cs" />
+    <Compile Include="Ageingreport.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ageingreport.designer.cs" />
+    <Compile Include="App_Start\AuthConfig.cs" />
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="aspnet_client\Ageingreport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Ageingreport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\audittrail.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>audittrail.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\Ledgers.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Ledgers.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\LoanUsers.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LoanUsers.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\LoanUsersData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LoanUsersData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\outlets.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>outlets.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\PartiallyPaidLoansData1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PartiallyPaidLoansData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\RejectedByHrLoansData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>RejectedByHrLoansData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\DisbursedSalaryAdvanceData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DisbursedSalaryAdvanceData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\schedules.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\schedules1.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>schedules.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\shoppingdetails.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>shoppingdetails.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\statements.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>statements.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\stockdetails.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>stockdetails.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\stockdetails21.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>stockdetails2.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\TB.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>TB.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\UnpaidLoansData2.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>UnpaidLoansData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Auditreport.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Auditreport.designer.cs" />
+    <Compile Include="Balalncesheet.aspx.designer.cs">
+      <DependentUpon>Balalncesheet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Balalncesheet.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Clstest.cs" />
+    <Compile Include="Controllers\ChartOfAccountsController.cs" />
+    <Compile Include="Controllers\CustomerEnquiries.cs" />
+    <Compile Include="Controllers\Index.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="incomerpt.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="incomerpt.designer.cs" />
+    <Compile Include="Ledgers.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Ledgers.designer.cs" />
+    <Compile Include="LoanUsersViewer.cs" />
+    <Compile Include="Models\FileModel.cs" />
+    <Compile Include="Notification.aspx.cs">
+      <DependentUpon>Notification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Notification.aspx.designer.cs">
+      <DependentUpon>Notification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\ReportsController.cs" />
+    <Compile Include="Controllers\WebForm1.aspx.cs">
+      <DependentUpon>WebForm1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Controllers\WebForm1.aspx.designer.cs">
+      <DependentUpon>WebForm1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DisbursedSalaryAdvanceInfo.aspx.cs">
+      <DependentUpon>DisbursedSalaryAdvanceInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DisbursedSalaryAdvanceInfo.aspx.designer.cs">
+      <DependentUpon>DisbursedSalaryAdvanceInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LoanUserDetailsInfo.aspx.cs">
+      <DependentUpon>LoanUserDetailsInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LoanUserDetailsInfo.aspx.designer.cs">
+      <DependentUpon>LoanUserDetailsInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LoanUsers.aspx.cs">
+      <DependentUpon>LoanUsers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LoanUsers.aspx.designer.cs">
+      <DependentUpon>LoanUsers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="outlets.aspx.cs">
+      <DependentUpon>outlets.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="outlets.aspx.designer.cs">
+      <DependentUpon>outlets.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RejectedByHrLoansInfo.aspx.cs">
+      <DependentUpon>RejectedByHrLoansInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RejectedByHrLoansInfo.aspx.designer.cs">
+      <DependentUpon>RejectedByHrLoansInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\AdminFeeController.cs" />
+    <Compile Include="Controllers\BranchesController.cs" />
+    <Compile Include="aspnet_client\CallLogsData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CallLogsData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="CallLogsInfo.aspx.cs">
+      <DependentUpon>CallLogsInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CallLogsInfo.aspx.designer.cs">
+      <DependentUpon>CallLogsInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Controllers\EmployersController.cs" />
+    <Compile Include="Controllers\MembershipController.cs" />
+    <Compile Include="Controllers\SalaryAdvanceController.cs" />
+    <Compile Include="Controllers\SupermarketsController.cs" />
+    <Compile Include="Controllers\LoansController.cs" />
+    <Compile Include="Controllers\PasswordController.cs" />
+    <Compile Include="Controllers\SMSController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\TestController.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Controllers\UtilityController.cs" />
+    <Compile Include="Controllers\VendorsController.cs" />
+    <Compile Include="Filters\InitializeSimpleMembershipAttribute.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="aspnet_client\LoansAppliedData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LoansAppliedData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LoansAppliedInfo.aspx.cs">
+      <DependentUpon>LoansAppliedInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LoansAppliedInfo.aspx.designer.cs">
+      <DependentUpon>LoansAppliedInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="aspnet_client\LoansDisbursedData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LoansDisbursedData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LoansDisbursedInfo.aspx.cs">
+      <DependentUpon>LoansDisbursedInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LoansDisbursedInfo.aspx.designer.cs">
+      <DependentUpon>LoansDisbursedInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="aspnet_client\AppliedSalaryAdvanceData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AppliedSalaryAdvanceData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="AppliedSalaryAdvanceInfo.aspx.cs">
+      <DependentUpon>AppliedSalaryAdvanceInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AppliedSalaryAdvanceInfo.aspx.designer.cs">
+      <DependentUpon>AppliedSalaryAdvanceInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="aspnet_client\AcceptedByHrLoansData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>AcceptedByHrLoansData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="AcceptedByHrLoansInfo.aspx.cs">
+      <DependentUpon>AcceptedByHrLoansInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AcceptedByHrLoansInfo.aspx.designer.cs">
+      <DependentUpon>AcceptedByHrLoansInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Enrollment.cs" />
+    <Compile Include="Models\Gate.cs" />
+    <Compile Include="Models\AccountModels.cs" />
+    <Compile Include="Models\ATMRequestA.cs" />
+    <Compile Include="Models\ATMRequestB.cs" />
+    <Compile Include="Models\ATMRequestData.cs" />
+    <Compile Include="Models\BillPayAirTimeA.cs" />
+    <Compile Include="Models\BillPayA.cs" />
+    <Compile Include="Models\BillPayAIR.cs" />
+    <Compile Include="Models\BillPayB.cs" />
+    <Compile Include="Models\BillPayData.cs" />
+    <Compile Include="Models\BillPayDSTV.cs" />
+    <Compile Include="Models\BillPaymentViewModel.cs" />
+    <Compile Include="Models\BillPayNCC.cs" />
+    <Compile Include="Models\BillPayNRBWATER.cs" />
+    <Compile Include="Models\BillPaySAF.cs" />
+    <Compile Include="Models\BILLPaySAFTOPUP.cs" />
+    <Compile Include="Models\BillPayVAT.cs" />
+    <Compile Include="Models\BillPayAirTimeB.cs" />
+    <Compile Include="Models\BillPayDataAirtime.cs" />
+    <Compile Include="Models\BILLPayAIRTOPUP.cs" />
+    <Compile Include="Models\CardRequestA.cs" />
+    <Compile Include="Models\CardRequestB.cs" />
+    <Compile Include="Models\CardRequestData.cs" />
+    <Compile Include="Models\ChequeBookData.cs" />
+    <Compile Include="Models\ChequeBookRequestA.cs" />
+    <Compile Include="Models\ChequeBookRequestB.cs" />
+    <Compile Include="Models\Date.cs" />
+    <Compile Include="Models\extFTA.cs" />
+    <Compile Include="Models\extFTB.cs" />
+    <Compile Include="Models\extFTData.cs" />
+    <Compile Include="Models\ListDatabaseElements.cs" />
+    <Compile Include="aspnet_client\LoanTypesData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LoanTypesData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="LoanTypesInfo.aspx.cs">
+      <DependentUpon>LoanTypesInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LoanTypesInfo.aspx.designer.cs">
+      <DependentUpon>LoanTypesInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\mpesaA.cs" />
+    <Compile Include="Models\mpesaB.cs" />
+    <Compile Include="Models\OwnFTData.cs" />
+    <Compile Include="Models\ownFTB.cs" />
+    <Compile Include="Models\OwnFTA.cs" />
+    <Compile Include="Models\fStatementA.cs" />
+    <Compile Include="Models\FlagsViewModel.cs" />
+    <Compile Include="Models\ForexDetails.cs" />
+    <Compile Include="Models\fStatementB.cs" />
+    <Compile Include="Models\FullStatementData.cs" />
+    <Compile Include="Models\InternalFTA.cs" />
+    <Compile Include="Models\InternalFTB.cs" />
+    <Compile Include="Models\InternalFTData.cs" />
+    <Compile Include="Models\LoadFlagControllers.cs" />
+    <Compile Include="Models\LoanScheduleData.cs" />
+    <Compile Include="Models\LoanScheduleEnquiryA.cs" />
+    <Compile Include="Models\LoanScheduleEnquiryB.cs" />
+    <Compile Include="Models\MinistatementData.cs" />
+    <Compile Include="Models\mMiniEnquiryA.cs" />
+    <Compile Include="Models\mMiniEnquiryB.cs" />
+    <Compile Include="Models\Employee.cs" />
+    <Compile Include="Models\BillPayKPLC.cs" />
+    <Compile Include="aspnet_client\PartiallyPaidLoansData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PartiallyPaidLoansData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\PaidLoansData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>PaidLoansData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\SalaryAdvancePendingReviewData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SalaryAdvancePendingReviewData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Reportfiles\Ledgers.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Ledgers.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SalaryAdvancePendingReviewInfo.aspx.cs">
+      <DependentUpon>SalaryAdvancePendingReviewInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SalaryAdvancePendingReviewInfo.aspx.designer.cs">
+      <DependentUpon>SalaryAdvancePendingReviewInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PaidLoansInfo.aspx.cs">
+      <DependentUpon>PaidLoansInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PaidLoansInfo.aspx.designer.cs">
+      <DependentUpon>PaidLoansInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PartiallyPaidLoansInfo.aspx.cs">
+      <DependentUpon>PartiallyPaidLoansInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PartiallyPaidLoansInfo.aspx.designer.cs">
+      <DependentUpon>PartiallyPaidLoansInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Models\PersonalA.cs" />
+    <Compile Include="Models\PersonalB.cs" />
+    <Compile Include="Models\PersonalData.cs" />
+    <Compile Include="Models\StopChequeData.cs" />
+    <Compile Include="Models\StopChequeRequestA.cs" />
+    <Compile Include="Models\StopChequeRequestB.cs" />
+    <Compile Include="Models\TestPersonalData.cs" />
+    <Compile Include="Content\UnpaidLoansData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>UnpaidLoansData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SampleReport.aspx.cs">
+      <DependentUpon>SampleReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SampleReport.aspx.designer.cs">
+      <DependentUpon>SampleReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="aspnet_client\SampleReport.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SampleReport.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ShoppingDetailsInfor.aspx.cs">
+      <DependentUpon>ShoppingDetailsInfor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ShoppingDetailsInfor.aspx.designer.cs">
+      <DependentUpon>ShoppingDetailsInfor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="statementdetails.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="statementdetails.designer.cs" />
+    <Compile Include="stockdetails.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="stockdetails.designer.cs" />
+    <Compile Include="TB.aspx.designer.cs">
+      <DependentUpon>TB.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TB.cs">
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TestForm.aspx.cs">
+      <DependentUpon>TestForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TestForm.aspx.designer.cs">
+      <DependentUpon>TestForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UnpaidLoansInfo.aspx.cs">
+      <DependentUpon>UnpaidLoansInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UnpaidLoansInfo.aspx.designer.cs">
+      <DependentUpon>UnpaidLoansInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NoDirectAccessAttribute.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="aspnet_client\SmsLogsData.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>SmsLogsData.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="SmsLogsInfo.aspx.cs">
+      <DependentUpon>SmsLogsInfo.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SmsLogsInfo.aspx.designer.cs">
+      <DependentUpon>SmsLogsInfo.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="aspnet_client\BalanceSheet.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BalanceSheet.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="aspnet_client\incomerpt.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>incomerpt.rpt</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="utilities\Functions.cs" />
+    <Compile Include="utilities\Model.cs" />
+    <Compile Include="utilities\Users.cs" />
+    <Compile Include="WebForm1.aspx.cs">
+      <DependentUpon>WebForm1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebForm1.aspx.designer.cs">
+      <DependentUpon>WebForm1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WebForm2.aspx.cs">
+      <DependentUpon>WebForm2.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WebForm2.aspx.designer.cs">
+      <DependentUpon>WebForm2.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Ageingreport.aspx" />
+    <Content Include="Auditreport.aspx" />
+    <Content Include="Balalncesheet.aspx" />
+    <Content Include="Content\bootstrap-datepicker.css" />
+    <Content Include="Content\bootstrap-datepicker.min.css" />
+    <Content Include="Content\bootstrap-datepicker.standalone.css" />
+    <Content Include="Content\bootstrap-datepicker.standalone.min.css" />
+    <Content Include="Content\bootstrap-datepicker3.css" />
+    <Content Include="Content\bootstrap-datepicker3.min.css" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.css" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.min.css" />
+    <Content Include="Content\bootstrap-responsive.css" />
+    <Content Include="Content\bootstrap-responsive.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.minq.css" />
+    <Content Include="Content\images\facebook.jpg" />
+    <Content Include="Content\images\glyphicons-halflings-white.png" />
+    <Content Include="Content\images\glyphicons-halflings.png" />
+    <Content Include="Content\images\gmail.jpg" />
+    <Content Include="Content\images\googleplus.jpg" />
+    <Content Include="Content\images\logo.png" />
+    <Content Include="Content\images\slogos.png" />
+    <Content Include="Content\Script.js" />
+    <Content Include="Content\Siteq.css" />
+    <Content Include="Content\sjquery\jquery.highchartTable.js" />
+    <Content Include="Content\sjquery\jquery.tablesorter.pager.js" />
+    <Content Include="Content\themes\base\accordion.css" />
+    <Content Include="Content\themes\base\all.css" />
+    <Content Include="Content\themes\base\autocomplete.css" />
+    <Content Include="Content\themes\base\base.css" />
+    <Content Include="Content\themes\base\button.css" />
+    <Content Include="Content\themes\base\core.css" />
+    <Content Include="Content\themes\base\datepicker.css" />
+    <Content Include="Content\themes\base\dialog.css" />
+    <Content Include="Content\themes\base\draggable.css" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_444444_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_555555_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_777620_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_777777_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cc0000_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Content\themes\base\jquery-ui.css" />
+    <Content Include="Content\themes\base\jquery-ui.min.css" />
+    <Content Include="Content\themes\base\menu.css" />
+    <Content Include="Content\themes\base\progressbar.css" />
+    <Content Include="Content\themes\base\resizable.css" />
+    <Content Include="Content\themes\base\selectable.css" />
+    <Content Include="Content\themes\base\selectmenu.css" />
+    <Content Include="Content\themes\base\slider.css" />
+    <Content Include="Content\themes\base\sortable.css" />
+    <Content Include="Content\themes\base\spinner.css" />
+    <Content Include="Content\themes\base\tabs.css" />
+    <Content Include="Content\themes\base\theme.css" />
+    <Content Include="Content\themes\base\tooltip.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="InboxService.asmx" />
+    <Content Include="incomerpt.aspx" />
+    <Content Include="Ledgers.aspx" />
+    <Content Include="Notification.aspx" />
+    <Content Include="Controllers\WebForm1.aspx" />
+    <Content Include="DisbursedSalaryAdvanceInfo.aspx" />
+    <Content Include="LoanUserDetailsInfo.aspx" />
+    <Content Include="LoanUsers.aspx" />
+    <Content Include="outlets.aspx" />
+    <Content Include="RejectedByHrLoansInfo.aspx" />
+    <Content Include="Content\jquery-uis.css" />
+    <Content Include="Content\sjquery\jquery-3.0.0.js" />
+    <Content Include="Content\sjquery\jquery-migrate-3.0.0.js" />
+    <Content Include="Content\sjquery\jquery-ui.min.js" />
+    <Content Include="CallLogsInfo.aspx" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="LoansAppliedInfo.aspx" />
+    <Content Include="LoansDisbursedInfo.aspx" />
+    <Content Include="LoanTypesInfo.aspx" />
+    <Content Include="AppliedSalaryAdvanceInfo.aspx" />
+    <Content Include="AcceptedByHrLoansInfo.aspx" />
+    <Content Include="SalaryAdvancePendingReviewInfo.aspx" />
+    <Content Include="PaidLoansInfo.aspx" />
+    <Content Include="PartiallyPaidLoansInfo.aspx" />
+    <Content Include="SampleReport.aspx" />
+    <Content Include="Scripts\bootstrap-datepicker.js" />
+    <Content Include="Scripts\bootstrap-datepicker.min.js" />
+    <None Include="Scripts\jquery-1.12.4.intellisense.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery-1.12.4.js" />
+    <Content Include="Scripts\jquery-1.12.4.min.js" />
+    <Content Include="Scripts\jquery-ui-1.12.1.js" />
+    <Content Include="Scripts\jquery-ui-1.12.1.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\knockout-2.1.0.debug.js" />
+    <Content Include="Scripts\knockout-2.1.0.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ar.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.az.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.bg.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.bs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ca.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.cs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.cy.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.da.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.de.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.el.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-AU.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-GB.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.eo.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.es.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.et.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.eu.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fa.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fi.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fo.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fr-CH.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.gl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.he.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hu.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hy.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.id.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.is.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.it-CH.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.it.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ja.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ka.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kh.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ko.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.lt.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.lv.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.me.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.mk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.mn.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ms.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nb.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nl-BE.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.no.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pt-BR.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pt.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ro.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.rs-latin.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.rs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ru.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sq.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sr-latin.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sv.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sw.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.th.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.tr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.uk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.vi.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.zh-CN.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.zh-TW.min.js" />
+    <Content Include="Scripts\modernizr-2.5.3.js" />
+    <Content Include="ShoppingDetailsInfor.aspx" />
+    <Content Include="statementdetails.aspx" />
+    <Content Include="stockdetails.aspx" />
+    <Content Include="TB.aspx" />
+    <Content Include="TestForm.aspx" />
+    <Content Include="UnpaidLoansInfo.aspx" />
+    <Content Include="SmsLogsInfo.aspx" />
+    <Content Include="WebForm1.aspx" />
+    <Content Include="WebForm2.aspx" />
+    <Content Include="Content\BulkTestCopy.xlsx" />
+    <Content Include="Content\SampleData.xls" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.css.map" />
+    <Content Include="Content\bootstrap-datepicker.standalone.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker.standalone.css.map" />
+    <Content Include="Content\bootstrap-datepicker.min.css.map" />
+    <Content Include="Content\bootstrap-datepicker.css.map" />
+    <None Include="packages.config" />
+    <None Include="Properties\PublishProfiles\B.pubxml" />
+    <None Include="Properties\PublishProfiles\SA.pubxml" />
+    <None Include="Properties\PublishProfiles\SALVON.pubxml" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Account\_ChangePasswordPartial.cshtml" />
+    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\Account\_RemoveExternalLoginsPartial.cshtml" />
+    <Content Include="Views\Account\_SetPasswordPartial.cshtml" />
+    <Content Include="Views\Account\Login.cshtml" />
+    <Content Include="Views\Account\Manage.cshtml" />
+    <Content Include="Views\Account\Register.cshtml" />
+    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_LoginPartial.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\SMS\MpesaDates.cshtml" />
+    <Content Include="Views\Loans\DisbursedDates.cshtml" />
+    <Content Include="Views\Loans\PendingReviewDates.cshtml" />
+    <Content Include="Views\Loans\ReviewedLoansDates.cshtml" />
+    <Content Include="Views\Loans\RejectedLoansDates.cshtml" />
+    <Content Include="Views\Loans\UnpaidLoansDates.cshtml" />
+    <Content Include="Views\Loans\PaidLoansDates.cshtml" />
+    <Content Include="Views\Loans\OverDueLoansDates.cshtml" />
+    <Content Include="Views\SMS\LoanUsersDates.cshtml" />
+    <Content Include="Views\Loans\LoanTypes.cshtml" />
+    <Content Include="Views\Loans\ViewLoanTypesDates.cshtml" />
+    <Content Include="Views\Loans\ViewLoanTypes.cshtml" />
+    <Content Include="Views\Loans\PartiallypaidLoans.cshtml" />
+    <Content Include="Views\Loans\PartiallyPaidLoansDates.cshtml" />
+    <Content Include="Views\Loans\AppliedLoans.cshtml" />
+    <Content Include="Views\Loans\AppliedLoansDates.cshtml" />
+    <Content Include="Views\SalaryAdvance\AppliedSalaryAdvance.cshtml" />
+    <Content Include="Views\SalaryAdvance\VerifyEmployee.cshtml" />
+    <Content Include="Views\SalaryAdvance\AcceptedByHRLoans.cshtml" />
+    <Content Include="Views\SalaryAdvance\ViewEmployeeDetails.cshtml" />
+    <Content Include="Views\Shared\SalaryReviewError.cshtml" />
+    <Content Include="Views\SalaryAdvance\SalaryAdvanceDisbursed.cshtml" />
+    <Content Include="Views\SalaryAdvance\ViewDisbursedDetails.cshtml" />
+    <Content Include="Views\Shared\SalaryAdvanceSuccessful.cshtml" />
+    <Content Include="Views\SalaryAdvance\LoansPendingReview.cshtml" />
+    <Content Include="Views\Shared\SalaryAdvanceRejectedByHR.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Shared\InsertError.cshtml" />
+    <Content Include="Views\SalaryAdvance\RejectedByHRLoans.cshtml" />
+    <Content Include="Views\SMS\ViewLoanUser.cshtml" />
+    <Content Include="Views\Loans\RegisteredLoanTypeApprovalPage.cshtml" />
+    <Content Include="Views\Loans\LoanTypeApproval.cshtml" />
+    <Content Include="Views\Loans\ReviewLoan.cshtml" />
+    <Content Include="Views\Shared\_CallLogDates.cshtml" />
+    <Content Include="Views\SMS\CallLogDates1.cshtml" />
+    <Content Include="Views\Shared\_LoanUsersDates.cshtml" />
+    <Content Include="Views\Shared\_MpesaDates.cshtml" />
+    <Content Include="Views\Shared\_AppliedLoansDates.cshtml" />
+    <Content Include="Views\Shared\_DisbursedDate.cshtml" />
+    <Content Include="Views\Shared\_ViewLoanTypes.cshtml" />
+    <Content Include="Views\Shared\_UnpaidLoansDates.cshtml" />
+    <Content Include="Views\Shared\_PartiallyPaidLoansDates.cshtml" />
+    <Content Include="Views\Shared\_PaidLoansDates.cshtml" />
+    <Content Include="Views\AdminFee\RegisterAdminFee.cshtml" />
+    <Content Include="Views\LoanUserDetails.cshtml" />
+    <Content Include="Views\Reports\Reports1.cshtml" />
+    <Content Include="Views\Reports\ReportLoader.cshtml" />
+    <Content Include="Views\Reports\LoanUsers.cshtml" />
+    <Content Include="Views\Reports\LoansApplied.cshtml" />
+    <Content Include="Views\Reports\LoansDisbursed.cshtml" />
+    <Content Include="Views\Reports\CallLogs.cshtml" />
+    <Content Include="Views\Reports\SmsLogs.cshtml" />
+    <Content Include="Views\Reports\PaidLoans.cshtml" />
+    <Content Include="Views\Reports\PartiallyPaidLoans.cshtml" />
+    <Content Include="Views\Reports\UnpaidLoans.cshtml" />
+    <Content Include="Views\Reports\AppliedSalaryAdvance.cshtml" />
+    <Content Include="Views\Reports\SalaryAdvancePendingReview.cshtml" />
+    <Content Include="Views\Reports\AcceptedByhrLoans.cshtml" />
+    <Content Include="Views\Reports\RejectedByHrLoans.cshtml" />
+    <Content Include="Views\Reports\DisbursedSalaryAdvance.cshtml" />
+    <Content Include="Views\Loans\PendingReview.cshtml" />
+    <Content Include="Views\CustomerEnquiries\CustomerEnquiries.cshtml" />
+    <Content Include="Views\CustomerEnquiries\ReplyEnquiry.cshtml" />
+    <Content Include="Views\CustomerEnquiries\RespondedEnquiries.cshtml" />
+    <Content Include="Views\ChartOfAccounts\RegisterAccounts.cshtml" />
+    <Content Include="Views\ChartOfAccounts\ModifyAccounts.cshtml" />
+    <Content Include="Views\ChartOfAccounts\ModifyAccountsPage.cshtml" />
+    <Content Include="Views\Shared\_ReviewedLoansDates.cshtml" />
+    <Content Include="Views\Supermarkets\EditStockItems.cshtml" />
+    <Content Include="Views\Supermarkets\ModifyStockItems.cshtml" />
+    <Content Include="Views\Supermarkets\ViewStockItems.cshtml" />
+    <Content Include="Views\CustomerEnquiries\SendMessage.cshtml" />
+    <Content Include="Views\Supermarkets\FilterStockItems.cshtml" />
+    <Content Include="Views\Shared\_OverDueLoansDates.cshtml" />
+    <Content Include="Views\Shared\_PartialPage1.cshtml" />
+    <Content Include="Views\Shared\ViewPage1.cshtml" />
+    <Content Include="Views\Home\loansapplied.cshtml" />
+    <Content Include="Views\Supermarkets\Registerattendands.cshtml" />
+    <Content Include="Views\Loans\loansapplied360.cshtml" />
+    <Content Include="Views\Loans\viewclient360.cshtml" />
+    <Content Include="Views\Loans\loanreview360.cshtml" />
+    <Content Include="Views\Reports\Trialbalance.cshtml" />
+    <Content Include="Views\Reports\Balancesheet.cshtml" />
+    <Content Include="Views\Reports\incomerpt.cshtml" />
+    <Content Include="Views\Reports\ledgers.cshtml" />
+    <Content Include="Views\Reports\Ageingreport.cshtml" />
+    <Content Include="Views\AdminFee\ModifyRates.cshtml" />
+    <Content Include="Views\Supermarkets\ModifySupermarket.cshtml" />
+    <Content Include="Views\Supermarkets\viewbranch.cshtml" />
+    <Content Include="Views\Supermarkets\mofifybranch.cshtml" />
+    <Content Include="Views\Supermarkets\viewattendands.cshtml" />
+    <Content Include="Views\Supermarkets\Removeattendands.cshtml" />
+    <Content Include="Views\Reports\shoppingdetailsReport.cshtml" />
+    <Content Include="Views\Reports\shoppingdetails.cshtml" />
+    <Content Include="Views\Reports\stockitemsdetails.cshtml" />
+    <Content Include="Views\Reports\stockdetails.cshtml" />
+    <Content Include="Views\Supermarkets\RegisterStockItems.cshtml" />
+    <Content Include="Views\Supermarkets\modifystock.cshtml" />
+    <Content Include="Views\Reports\audittraildetails.cshtml" />
+    <Content Include="Views\Reports\audittrail.cshtml" />
+    <Content Include="Views\Supermarkets\deletesupermarket.cshtml" />
+    <Content Include="Views\Supermarkets\deletestock.cshtml" />
+    <Content Include="Views\Reports\statementsDetails.cshtml" />
+    <Content Include="Views\Reports\statements.cshtml" />
+    <Content Include="Views\User\RejectRegisteredUsers.cshtml" />
+    <Content Include="Views\User\UserApprovaldates.cshtml" />
+    <Content Include="Views\User\RegisterChurchUserModifydates.cshtml" />
+    <Content Include="Views\Supermarkets\deletebranch.cshtml" />
+    <Content Include="Views\Supermarkets\editattendands.cshtml" />
+    <Content Include="Views\Supermarkets\deleteattendands.cshtml" />
+    <Content Include="Views\Supermarkets\Addattendands.cshtml" />
+    <Content Include="Views\Supermarkets\deletevendors.cshtml" />
+    <Content Include="Views\Supermarkets\Modifyvendors.cshtml" />
+    <Content Include="Views\Supermarkets\Registervendors.cshtml" />
+    <Content Include="Views\Supermarkets\RegisterSupermarketsdates.cshtml" />
+    <Content Include="Views\Supermarkets\viewbranchdates.cshtml" />
+    <Content Include="Views\Supermarkets\RegisterStockItemsdates.cshtml" />
+    <Content Include="Views\Supermarkets\Registervendorsdates.cshtml" />
+    <Content Include="Views\SMS\SendMessagephone.cshtml" />
+    <Content Include="Views\Loans\SendMessagephone_loans.cshtml" />
+    <Content Include="Views\Reports\ReportLoaderLedgers.cshtml" />
+    <Content Include="Views\Reports\ReportLoaderTrialbalance.cshtml" />
+    <Content Include="Views\Reports\ReportLoaderAging.cshtml" />
+    <Content Include="Views\Reports\Outlets.cshtml" />
+    <Content Include="Views\Reports\outletsdetails.cshtml" />
+    <Content Include="Views\User\assignrights.cshtml" />
+    <Content Include="Views\User\Resetpassword.cshtml" />
+    <Content Include="Views\Account\changepassword.cshtml" />
+    <Content Include="Views\Loans\redeeemdiscount.cshtml" />
+    <Content Include="Views\Loans\redeeemdiscountDates.cshtml" />
+    <Content Include="Views\Loans\redeemcustomerdiscount.cshtml" />
+    <Content Include="Views\Loans\loanrepaymentsdata.cshtml" />
+    <Content Include="Views\Loans\loanrepaymentsdata_dates.cshtml" />
+    <Content Include="Views\Loans\loanstatement.cshtml" />
+    <Content Include="Views\Loans\overpaidloan.cshtml" />
+    <Content Include="Views\Loans\overpaidloandates.cshtml" />
+    <Content Include="Views\SMS\othersms.cshtml" />
+    <Content Include="Views\Loans\audittrail.cshtml" />
+    <Content Include="Views\Loans\audittraildates.cshtml" />
+    <Content Include="Views\Shared\_blank.cshtml" />
+    <Content Include="Views\Loans\LoanSchedule.cshtml" />
+    <Content Include="Views\Loans\Tools.cshtml" />
+    <Content Include="Views\Loans\ShoppingDetails.cshtml" />
+    <Content Include="Views\Loans\ShoppingDetailsDates.cshtml" />
+    <Content Include="Views\CustomerEnquiries\Remindermessages.cshtml" />
+    <Content Include="Views\SalaryAdvance\commitpayments.cshtml" />
+    <Content Include="Views\SalaryAdvance\processrepayment.cshtml" />
+    <Content Include="Views\SalaryAdvance\Viewprocessrepayment.cshtml" />
+    <Content Include="Views\SalaryAdvance\processrepaymentcomitt.cshtml" />
+    <Content Include="Views\Employers\approveempler.cshtml" />
+    <Content Include="Views\Employers\approveremployer.cshtml" />
+    <Content Include="Views\Employers\rejectemployer.cshtml" />
+    <Content Include="Views\Shared\Errorinsapal.cshtml" />
+    <Content Include="Views\Employers\DeleteBank.cshtml" />
+    <Content Include="Views\Employers\DeleteInsurance.cshtml" />
+    <Content Include="Views\Employers\RegisterBanks.cshtml" />
+    <Content Include="Views\Employers\RegisterInsurances.cshtml" />
+    <Content Include="Views\SalaryAdvance\Buyoffs.cshtml" />
+    <Content Include="Views\SalaryAdvance\LoanUser.cshtml" />
+    <Content Include="Views\SalaryAdvance\UploadFile.cshtml" />
+    <Content Include="Views\SalaryAdvance\Indexx.cshtml" />
+    <Content Include="Views\Shared\UserReject.cshtml" />
+    <Content Include="Scripts\jquery-1.12.4.min.map" />
+    <Content Include="Views\Account\RegisterUsers.cshtml" />
+    <Content Include="Views\User\InternalUser.cshtml" />
+    <Content Include="Views\User\RegisterUserModifyForClients.cshtml" />
+    <Content Include="Views\User\RegisterInternalUsersModifyPage.cshtml" />
+    <Content Include="Views\User\RegisterUserModifyDatesForClients.cshtml" />
+    <Content Include="Views\Shared\ChartView.cshtml" />
+    <Content Include="Views\Home\QuickInfo.cshtml" />
+    <Content Include="Views\Shared\Stats.cshtml" />
+    <Content Include="Views\User\emlpoyers.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Start\App_Data\" />
+    <Folder Include="Images\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Files\salary.xls" />
+    <Content Include="Files\SampleData.xls" />
+    <Content Include="Views\Shared\_BootstrapLayout1.cshtml" />
+    <Content Include="Views\Account\OTP_Page.cshtml" />
+    <Content Include="Views\Account\OTP.cshtml" />
+    <Content Include="Views\Shared\ErrorPage.cshtml" />
+    <Content Include="Views\User\UsersToApprove.cshtml" />
+    <Content Include="Views\User\ApprovedUsers.cshtml" />
+    <Content Include="Views\Shared\ChurchRegistrationSuccess.cshtml" />
+    <Content Include="Views\User\RegisterUser.cshtml" />
+    <Content Include="Views\User\UserApproval.cshtml" />
+    <Content Include="Views\Utility\UtilityApprovalPage.cshtml" />
+    <Content Include="Views\Utility\UtilityEditPage.cshtml" />
+    <Content Include="Views\Utility\RegisterUtility.cshtml" />
+    <Content Include="Views\Utility\RegisterUtilityApproval.cshtml" />
+    <Content Include="Views\Utility\RegisterUtilityEdit.cshtml" />
+    <Content Include="Views\User\RegisteredUserApprovalPage.cshtml" />
+    <Content Include="Views\User\RegisterChurchUserModify.cshtml" />
+    <Content Include="Views\User\RegisterChurchUserModifyPage.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Supermarkets\SMS\SMSLogs.cshtml" />
+    <Content Include="Views\Supermarkets\SMS\CallLogs.cshtml" />
+    <Content Include="Views\Supermarkets\SMS\LoanUsers.cshtml" />
+    <Content Include="Views\Loans\LoansDisbursed.cshtml" />
+    <Content Include="Views\Loans\ReviewedLoans.cshtml" />
+    <Content Include="Views\Loans\LoansForReview.cshtml" />
+    <Content Include="Views\Supermarkets\RegisterSupermarkets.cshtml" />
+    <Content Include="Views\vendors\RegisterVendors.cshtml" />
+    <Content Include="Views\Branches\RegisterSalvonBranches.cshtml" />
+    <Content Include="Views\Employers\RegisterEmployers.cshtml" />
+    <Content Include="Views\Loans\RejectedLoans.cshtml" />
+    <Content Include="Views\Loans\OverDueLoans.cshtml" />
+    <Content Include="Views\Loans\UnpaidLoans.cshtml" />
+    <Content Include="Views\Loans\PaidLoans.cshtml" />
+    <Content Include="Views\Membership\RegisterMember.cshtml" />
+    <Content Include="Views\SMS\CallLogs.cshtml" />
+    <Content Include="Views\SMS\LoanUsers.cshtml" />
+    <Content Include="Views\SMS\SMSLogs.cshtml" />
+    <Content Include="Views\SMS\CallLogDates.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BusinessLogic\BusinessLogic.vbproj">
+      <Project>{B5ADE841-5EF5-4643-85BC-0CA9202E4582}</Project>
+      <Name>BusinessLogic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Logic\Logic.csproj">
+      <Project>{879F185A-C876-41AC-9B37-5839249F00E3}</Project>
+      <Name>Logic</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MySecurity\MySecurity\MySecurity.csproj">
+      <Project>{54359FA8-7F69-4BB1-B97D-4430C3EE50BD}</Project>
+      <Name>MySecurity</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="aspnet_client\Ageingreport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Ageingreport.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\audittrail.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>audittrail.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\Ledgers.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Ledgers.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\LoanUsers.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LoanUsers.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\CallLogsData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>CallLogsData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\LoanUsersData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LoanUsersData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\outlets.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>outlets.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\RejectedByHrLoansData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>RejectedByHrLoansData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\schedules.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>schedules1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\shoppingdetails.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>shoppingdetails.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\SmsLogsData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>SmsLogsData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\LoansAppliedData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LoansAppliedData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\LoansDisbursedData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LoansDisbursedData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\LoanTypesData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>LoanTypesData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\statements.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>statements.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\stockdetails.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>stockdetails.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\stockdetails2.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>stockdetails21.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\TB.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>TB.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\UnpaidLoansData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>UnpaidLoansData2.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Content\UnpaidLoansData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>UnpaidLoansData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\PartiallyPaidLoansData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>PartiallyPaidLoansData1.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\PaidLoansData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>PaidLoansData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\AppliedSalaryAdvanceData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AppliedSalaryAdvanceData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\SalaryAdvancePendingReviewData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>SalaryAdvancePendingReviewData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\AcceptedByHrLoansData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>AcceptedByHrLoansData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\DisbursedSalaryAdvanceData.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>DisbursedSalaryAdvanceData.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\BalanceSheet.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>BalanceSheet.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\incomerpt.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>incomerpt.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reportfiles\Ledgers.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>Ledgers.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="aspnet_client\SampleReport.rpt">
+      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
+      <LastGenOutput>SampleReport.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="CRQUERYENGINE">
+      <Guid>{E4B81D51-FB89-4D07-84A3-00BA9B71D76E}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CRReportPromptEMFLib">
+      <Guid>{7A4E36DC-A11A-4CAF-BC2A-700ECC668FD6}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CRREPORTSOURCEBRIDGELib">
+      <Guid>{80F19574-9245-4DFA-A0A6-8A21874282D3}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalActiveXReportViewerLib13">
+      <Guid>{B816E96D-D151-4000-BADB-53A2D8F3FC65}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalAnalysisCommLayerLib">
+      <Guid>{AAA3345B-2177-4D19-8D75-21688FE36251}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalAnalysisCommonControlsLib">
+      <Guid>{E377F909-BCFE-4E8E-B17C-8B1CBC7C7243}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalAnalysisRequestModelLib">
+      <Guid>{3FD134DF-56E0-4860-B065-BF986A086176}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalAnalysisXmlSerializeLib">
+      <Guid>{2743F9AF-ED45-4CA5-8625-2709B908D63C}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalClientDocLib">
+      <Guid>{A8E20FDA-4A89-4545-8DFF-EBFA68E8C0F9}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalDocMgmtUndoManagerLib">
+      <Guid>{5DF0757C-75A4-4227-AF7B-0479FC6E7A55}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalPrintControlLib">
+      <Guid>{62862E3F-F35B-455E-9459-49EAADE80A25}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsCommonObjectModelLib">
+      <Guid>{FDB9B69E-BA79-4B13-9E96-8373AF162AEA}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsControllersLib">
+      <Guid>{FA810FF5-70DA-4F98-A5E3-387D9577EF24}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsCubeDefModelLib">
+      <Guid>{44AD71D4-4905-491D-B179-B5D91EB57374}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsDataDefModelLib">
+      <Guid>{9B2F3E7B-8D45-47E8-95D3-3A9C1B22437F}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsDTSAgentLib">
+      <Guid>{3D5D05F6-E97D-43A0-90DC-5D8A6C6C6DB1}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsLocalConnectionMgrLib">
+      <Guid>{EC39F6C4-A9F2-4341-806B-1529E049A945}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsObjectFactoryLib">
+      <Guid>{A25D82D0-1501-4A89-BA92-B7E5B002EC4F}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportsReportDefModelLib">
+      <Guid>{BF40B97D-06EA-4AB1-91DE-18CB29A2B25A}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportViewerExportLib">
+      <Guid>{5C21A516-C6AC-42F2-A7B7-846FFE1B122A}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="CrystalReportViewerWebReportSourceLib">
+      <Guid>{14173BA7-071D-4216-8C9B-EAB29A55E2D4}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="EMFGENLib">
+      <Guid>{C097B4CF-2CEA-442F-B025-610D2B0C05C8}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="PAGEOBJECTMODELLib">
+      <Guid>{237F4BEC-8AE5-41E1-AE84-B194E4670597}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="PROMPTINGLib">
+      <Guid>{8106BAD6-FB6E-49D5-8368-3F7030C9F6E7}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="SAXSERIALIZELib">
+      <Guid>{6EF0D172-0FAB-4FC3-BDBB-C6C0D9D69A10}</Guid>
+      <VersionMajor>1</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="VLELib">
+      <Guid>{ACF55B94-B31C-4604-912A-314B00C1595D}</Guid>
+      <VersionMajor>13</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>41624</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>
+          </IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

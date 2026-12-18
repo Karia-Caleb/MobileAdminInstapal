@@ -1,0 +1,26 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:11px"> System Generated Response:</h4>
+
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    List<string> response = (List<string>)ViewData["Response"];
+    ViewData["Response"] = null;
+
+    if (response != null)
+    {
+        for (int i = 0; i < response.Count; ++i)
+        {
+            var item = response[i];
+            <div class="message-info content-wrapper" style="padding-bottom:11px">
+
+                <h5>@Html.Encode(item)</h5>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+}
+

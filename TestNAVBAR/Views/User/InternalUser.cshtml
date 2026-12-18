@@ -1,0 +1,153 @@
+﻿<h4 class="content-wrapper" style="padding-bottom:11px">Create New User: @ViewData["recordid"]</h4>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script language="javascript" type="text/javascript">
+    var t;
+    window.onload = resetTimer;
+    document.onkeypress = resetTimer;
+
+    function logout() {
+        location.href = 'http://41.215.87.237:30001/Salary/Account/Login';
+    }
+    function resetTimer() {
+        clearTimeout(t);
+        t = setTimeout(logout, 1200000); // logs out in 20 minutes
+    }
+</script>
+
+<script language="javascript" type="text/javascript">
+    function Postsubmit() {
+        var result = confirm("Are you sure you want to create the User?");
+        if (result) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+</script>
+
+@using (Html.BeginForm("InternalUser", "User", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.RegisteredChurchUserApproveddates;
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        foreach (var item in errors)
+        {
+            <div class="message-info content-wrapper" style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+            </div>
+        }
+    }
+
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Create User</legend>
+            <p>
+                <label>User Name</label>
+                @Html.TextBox("username", @ViewData["username"])
+            </p>
+            <p>
+                <label>Full Names</label>
+                @Html.TextBox("fullnames", @ViewData["fullnames"])
+            </p>
+            <p>
+                <label>Email 1</label>
+                @Html.TextBox("email1", @ViewData["email1"])
+            </p>
+            <p>
+                <label>Email 2</label>
+                @Html.TextBox("email2", @ViewData["email2"])
+            </p>
+            <p>
+                <label>Mobile 1</label>
+                @Html.TextBox("mobile1", @ViewData["mobile1"])
+            </p>
+            <p>
+                <label>Mobile 2</label>
+                @Html.TextBox("mobile2", @ViewData["mobile2"])
+            </p>
+
+            <!-- Image Upload -->
+            <p>
+                <label>Select an image:</label>
+                <input type="file" name="file" />
+            </p>
+
+            <!-- Automated Checkbox -->
+            <p>
+                <label>Automated</label>
+                <input type="checkbox" name="automated" />
+            </p>
+
+            <!-- Employer Info -->
+            @{
+                string companyName = Session["company"] as string;
+                string employerId = Session["employerid"] as string;
+                string selectedEmployer = companyName ?? "";
+                string selectedEmployerId = employerId ?? "";
+            }
+
+            <label>Employer</label>
+            @Html.DropDownList("selectedemployer", new List<SelectListItem> {
+                new SelectListItem { Text = selectedEmployer, Value = selectedEmployer, Selected = true }
+            }, new { @disabled = "disabled" })
+            @Html.Hidden("company", selectedEmployer)
+            @Html.Hidden("employerid", selectedEmployerId)
+
+            <p>
+                <legend>Actions</legend>
+                <input name="Approve" type="submit" value="Create" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+    {
+        <div style="width:1228px;margin-left:20px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;border: 1px solid;clear: both;margin: 0 auto;max-width: 1320px;">
+            <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                <thead>
+                    <tr>
+                        <th>Modify</th>
+                        <th>Reset Password</th>
+                        <th>Username</th>
+                        <th>Fullnames</th>
+                        <th>Created By</th>
+                        <th>Create Date</th>
+                        <th>Email1</th>
+                        <th>Email 2</th>
+                        <th>Mobile 1</th>
+                        <th>Mobile 2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < listusers.Count; ++i)
+                    {
+                        var item = listusers[i];
+                        <tr>
+                            <td>@Html.ActionLink("Modify", "ModifyAction", new { id = item["id"] })</td>
+                            <td>@Html.ActionLink("Reset Password", "ResetPassword", new { id = item["id"] })</td>
+                            <td>@item["username"]</td>
+                            <td>@item["fullnames"]</td>
+                            <td>@item["createby"]</td>
+                            <td>@item["createdate"]</td>
+                            <td>@item["email1"]</td>
+                            <td>@item["email2"]</td>
+                            <td>@item["mobile1"]</td>
+                            <td>@item["mobile2"]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

@@ -1,0 +1,151 @@
+﻿@{
+    Layout = "~/Views/Shared/_BootstrapLayout1.cshtml";
+
+}
+
+
+@model TestNAVBAR.Models.ListDatabaseElements
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+
+@*<script type="text/javascript" src="https://code.jquery.com/jquery-1.12.3.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script>*@
+
+<script language="javascript" type="text/javascript">
+    /*
+$(document).ready(function() {
+    $('#MyTable').DataTable( {
+        "aLengthMenu": [[100, 400, , 800, 1000, -1], [100, 400, 800, 1000, "ALL"]],
+        "iDisplayLength": 800,
+        initComplete: function () {
+            this.api().columns().every( function () {
+                var column = this;
+                var select = $('<select><option value=""></option></select>')
+                    .appendTo( $(column.footer()).empty() )
+                    .on( 'change', function () {
+                        var val = $.fn.dataTable.util.escapeRegex(
+                            $(this).val()
+                        );
+                //to select and search from grid
+                        column
+                            .search( val ? '^'+val+'$' : '', true, false )
+                            .draw();
+                    } );
+
+                column.data().unique().sort().each( function ( d, j ) {
+                    select.append( '<option value="'+d+'">'+d+'</option>' )
+                } );
+            } );
+        }
+    } );
+} );*/
+</script>
+
+@using (Html.BeginForm())
+{
+
+    
+    //Request.ServerVariables("URL");
+    //+ Request.ServerVariables("PATH_INFO");
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.LoanSchedule;
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+
+
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    for (int i = 0; i >1; ++i)
+    {
+        var item = listusers[i];
+        <h4 class="content-wrapper" style="padding-bottom:10px;margin-left:80px">Loans Schedule for customer :  @item["phone"] and loanreference:   @item["loanreference"] </h4>
+    }
+    if (listusers != null && listusers.Count > 0)
+    {
+        <div style="width:1228px;margin-left:60px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;border: 1px solid;clear: both;margin: 0 auto;max-width: 900px;">
+            <table id="MyTable" class="display" cellspacing="0" width="1228px%">
+                <thead>
+                    <tr>
+                        <th>
+                            Payment No:
+                        </th>
+                          <th>
+                                Loan Balance
+                          </th>
+                        <th>
+                            Amount To Pay:
+                        </th>
+                          <th>
+                             Loan Reference
+                          </th>
+                        <th>
+                            Date Of Payment
+                        </th>
+                     
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < listusers.Count; ++i)
+                    {
+                        var item = listusers[i];
+                        <tr>
+                            <td>@item["phone"]</td>
+                              <td>@item["loanbalance"]</td>
+                            <td>@item["amounttopay"]</td>
+                        <td>@item["loanreference"]</td>
+                            <td>@item["dateofpayment"]</td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+         
+        </div>
+    }
+
+
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+
+}
+
+

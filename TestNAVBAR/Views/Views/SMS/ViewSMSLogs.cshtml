@@ -1,0 +1,48 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:10px">View SMSLogs: @ViewData["recordid"]</h4>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to view the Users? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Admin User Approval</legend>
+            <p>
+                @Html.Hidden("id", @ViewData["id"])
+                <label>Phone Number</label>
+                @Html.TextBox("phonenumber", @ViewData["phonenumber"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Sender</label>
+                @Html.TextBox("sender", @ViewData["sender"], new { @readonly = "readonly" })
+              
+            </p>
+            <p>
+                <br></br>
+                <label>Message</label>
+                @*@Html.TextArea("message", @ViewData["message"], new { @readonly = "readonly" })*@
+                @Html.TextArea("message", @ViewData["message"])
+              
+            </p>
+            <p>
+                <br></br>
+                <input name="Approve" type="submit" value="Approve" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+
+
+}
+

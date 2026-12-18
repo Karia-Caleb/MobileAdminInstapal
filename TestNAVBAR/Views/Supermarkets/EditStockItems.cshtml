@@ -1,0 +1,111 @@
+﻿@model TestNAVBAR.Models.ListDatabaseElements
+
+<h4 class="content-wrapper" style="padding-bottom:10px">StockItems</h4>
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.StockItems;
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    if (listusers != null && listusers.Count > 0)
+    {
+        <div style="width:100%;margin-left:20px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;border: 1px solid;clear: both;margin: 0 auto;max-width: 1320px;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            View
+                        </th>
+                        <th>
+                            Edit
+                        </th>
+                        <th>
+                            StockID
+                        </th>
+                        <th>
+                            ItemNo
+                        </th>
+                        <th>
+                            Description
+                        </th>
+                        <th>
+                            Vendor
+                        </th>
+                        <th>
+                            Contact
+                        </th>
+                        <th>
+                            Website
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < listusers.Count; ++i)
+                    {
+                        var item = listusers[i];
+                        <tr>
+                            <td>@Html.ActionLink("View", "ViewStockItems", new { id = @item["StockID"] })</td>
+                            <td>@Html.ActionLink("Edit", "ModifyStockItems", new { id = @item["StockID"] })</td>
+                            <td>@item["StockID"]</td>
+                            <td>@item["ItemNo"]</td>
+                            <td>@item["Description"]</td>
+                            <td>@item["Vendor"]</td>
+                            <td>@item["Contact"]</td>
+                            <td>@item["Website"]</td>
+
+
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+ 
+        </div>
+    }
+
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+
+}

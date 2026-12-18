@@ -1,0 +1,94 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:10px">Modify Registered Bank : @ViewData["recordid"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://localhost:41625/Slovan1/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to Modify Bank? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Bank Modification</legend>
+
+            <p>
+                <br> <br />
+                <label>Name</label>
+                @Html.TextBox("Bankname", @ViewData["Bankname"], new { @readonly = "readonly" })
+                <label></label>
+                <br> <br />
+                <label>Location</label>
+                @Html.TextBox("Location", @ViewData["Location"], new { @readonly = "readonly" })
+                <label></label>
+                <br> <br />
+                <label>ContactPerson</label>
+                @Html.TextBox("Bankcode", @ViewData["Bankcode"], new { @readonly = "readonly" })
+                <label></label>
+            </p>
+            @*<br></br>
+                    <label>Create By</label>
+                    @Html.TextBox("createby", @ViewData["createby"], new { @readonly = "readonly" })
+                    <label></label>
+                    <label>Create Date</label>
+                    @Html.TextBox("createdate", @ViewData["createdate"], new { @readonly = "readonly" })
+                </p><p>
+                    <br></br>
+                    <label>Email 1</label>
+                    @Html.TextBox("email1", @ViewData["email1"], new { @readonly = "readonly" })
+                    <label></label>
+                    <label>Email 2</label>
+                    @Html.TextBox("email2", @ViewData["email2"], new { @readonly = "readonly" })
+                </p><p>
+                    <br></br>
+                    <label>Mobile 1</label>
+                    @Html.TextBox("mobile1", @ViewData["mobile1"], new { @readonly = "readonly" })
+                    <label></label>
+                    <label>Mobile 2</label>
+                    @Html.TextBox("mobile2", @ViewData["mobile2"], new { @readonly = "readonly" })
+                </p>*@
+            <p>
+                <br></br>
+                <input name="Delete" type="submit" value="Delete" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+
+
+}
+
+
+
+
+
+
+
+

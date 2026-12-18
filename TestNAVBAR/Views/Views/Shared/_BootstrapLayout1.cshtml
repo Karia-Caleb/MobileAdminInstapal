@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8" />
+        <title>@ViewBag.Title - Finsol Savlvon Administration Portal</title>
+        <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+        <meta name="viewport" content="width=device-width" />
+		 <link href="~/Content/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/bootstrap-responsive.min.css" rel="stylesheet">
+         @Styles.Render("~/Content/css")
+         @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <div class="container well">
+	<div  style='color:white;font-size:24px;font-style:bold;float-left'>
+    
+	    
+<header>
+<div class="content-wrapper">
+		
+           </div>
+
+<img class="logo" src="~/images/banner.png" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Finsol Mobile Application Admin Dash Board</div>
+</header>
+<div class="content-wrapper">
+		 </div>
+			
+                </div>
+            </div>
+        </div>
+
+        <div id="body" >
+	 <section class="content-wrapper main-content clear-fix">
+	<div class="navbar">
+
+            <div class="navbar-inner">
+                <div class="container-fluid">
+                    <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse"><span
+                        class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+                    </a>
+                    <div class="nav-collapse">
+                        
+                               <ul class="nav nav-pills">
+                        <li class="dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">Users Management</a>
+                            <ul class="dropdown-menu">
+                                <li>@Html.ActionLink("Create User", "RegisterUser", "User")</li>
+                                <li>@Html.ActionLink("Approve User ", "UserApproval", "User")</li>
+                                <li>@Html.ActionLink("Modify Users", "RegisterChurchUserModify", "User")</li>
+                            </ul>
+                        </li>
+                                   <li class="dropdown">
+                                       <a class="dropdown-toggle" data-toggle="dropdown" href="#">Member Registration</a>
+                                       <ul class="dropdown-menu">
+                                           <li>@Html.ActionLink("Membership", "RegisterMember", "Membership")</li>
+                                           <li>@Html.ActionLink("View Members", "RegisterMember", "Membership")</li>
+                                           <li>@Html.ActionLink("Next Of Kin", "RegisterMember", "Membership")</li>
+                                           <li>@Html.ActionLink("Upload Photo", "RegisterMember", "Membership")</li>
+                                       </ul>
+                                   </li>
+    
+                        <li class="dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" href="#">General Messages</a>
+                            <ul class="dropdown-menu">
+                                <li>@Html.ActionLink("Call Logs", "CallLogs", "SMS")</li>
+                                <li>@Html.ActionLink("MPESA Messages", "SMSLogs", "SMS")</li>
+                                <li>@Html.ActionLink("Loan Users", "LoanUsers", "SMS")</li>
+                            </ul>
+                        </li>
+
+
+                            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">General Enquiries</a>
+                                <ul class="dropdown-menu">
+                                   <li>@Html.ActionLink("Loans Disbursed", "LoansDisbursed", "Loans")</li>
+                                   <li>@Html.ActionLink("Loans Pending Review", "LoansForReview", "Loans")</li>
+                                   <li>@Html.ActionLink("Reviewed Loans", "ReviewedLoans", "Loans")</li> 
+                                   <li>@Html.ActionLink("Rejected Reviews", "RejectedLoans", "Loans")</li>                              
+                                 </ul>
+                            </li>
+
+                            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Payment Modules</a>
+                                <ul class="dropdown-menu"> 
+                                   <li>@Html.ActionLink("Repay Loans", "RegisterChurchApproval", "Church")</li>
+                                    <li>@Html.ActionLink("View Unpaid Loans", "UnpaidLoans", "Loans")</li>
+                                   <li>@Html.ActionLink("View Paid Loans", "PaidLoans", "Loans")</li>
+                                    <li>@Html.ActionLink("View OverDue Loans", "OverDueLoans", "Loans")</li>
+
+
+                                </ul>
+                            </li>
+                                   <li class="dropdown">
+                                       <a class="dropdown-toggle" data-toggle="dropdown" href="#">Parameters</a>
+                                       <ul class="dropdown-menu">
+                                           <li>@Html.ActionLink("Register SuperMarkets", "RegisterSupermarkets", "Supermarkets")</li>
+                                           <li>@Html.ActionLink("Register Other Paybill Vendors", "RegisterVendors", "Vendors")</li>
+                                           <li>@Html.ActionLink("Register Salvon Branches", "RegisterSalvonBranches", "Branches")</li>
+                                           <li>@Html.ActionLink("Register Employers", "RegisterEmployers", "Employers")</li>
+                                           <li>@Html.ActionLink("Register Loan Types", "RegisterUtility", "Utility")</li>
+                                           <li>@Html.ActionLink("Approve Loan Types", "RegisterUtilityApproval", "Utility")</li>
+                                          </ul>
+                                   </li>
+
+                                   <li class="dropdown">
+                                       <a class="dropdown-toggle" data-toggle="dropdown" href="#">Chart of Accounts</a>
+                                       <ul class="dropdown-menu">
+                                           <li>@Html.ActionLink("Register Accounts", "RegisterSchool", "Schools")</li>
+                                           <li>@Html.ActionLink("Trial Balance", "RegisterPayTVApproval", "PayTV")</li>
+                                           <li>@Html.ActionLink("Balance Sheet", "RegisterPayTVEdit", "PayTV")</li>
+                                           <li>@Html.ActionLink("Profit & Loss Account", "RegisterPayTVEdit", "PayTV")</li>
+
+                                       </ul>
+                                   </li>
+
+                          <li class="dropdown">
+                              <a class="dropdown-toggle" data-toggle="dropdown" href="#">Session</a>
+                                <ul class="dropdown-menu">
+                                 <li>@Html.ActionLink("Log Off", "Login", "Account")</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                    </div>
+                    <!--/.nav-collapse -->
+					
+					</section>
+	
+            
+                @RenderBody()
+            </section>
+        </div>
+        <!-- /container -->
+       
+    </div>
+	</div>
+	</div>
+	 
+		 <!-- Le javascript
+    ================================================== -->
+        <!-- Placed at the end of the document so the pages load faster -->
+        @Scripts.Render("~/bundles/jquery")
+       <script src="~/Scripts/bootstrap.min.js"></script>
+        @RenderSection("scripts", required: false)
+		<!--<footer style="position:fixed;background-color:#125F12;bottom:0px;left:0px;right:0px;margin-bottom:0px;height:70px">
+           <div class="content-wrapper">
+                <div class="float-left">
+                    <p style='color: white;padding-top:30px;font-size:18px'>Powered by Finsol Technologies. Copyright &copy; @DateTime.Now.Year </p>
+                </div>
+				<div class="float-right">
+                    <p style='color: white;padding-top:30px;padding-left:60px;font-size:18px'>    <img class="logo" src="~/Content/images/finlogo.png" height="100" width="120"></p>
+                </div>
+            </div> 
+        </footer>-->
+		</body>
+		 	
+</html>

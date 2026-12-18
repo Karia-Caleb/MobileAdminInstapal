@@ -1,0 +1,87 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:10px;margin-left:250px">Delete Stock Items: @ViewData["recordid"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to delete the Record? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper" style="max-width:768px;">
+        <fieldset>
+            <legend>Modify Stock Items</legend>
+            <p>
+                <label>Stock ID</label>
+                @Html.TextBox("stockID", @ViewData["stockID"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Item No</label>
+                @Html.TextBox("itemNo", @ViewData["ItemNo"])<label></label>
+            </p>
+            <p>
+                <br></br>
+                <label>Description</label>
+                @Html.TextBox("description", @ViewData["description"])
+            </p>
+            <p>
+                <br></br>
+                <label>Vendor</label>
+                @Html.TextBox("Vendor", @ViewData["Vendor"])
+            </p>
+
+            <p>
+                <br></br>
+                <label>Contact</label>
+                @Html.TextBox("Contact", @ViewData["Contact"])
+            </p>
+            <p>
+                <br></br>
+                <label>Website</label>
+                @Html.TextBox("Website", @ViewData["Website"])
+            </p>
+            <p>
+                <br></br>
+                <label>Discount</label>
+                @Html.TextBox("Discount", @ViewData["Discount"])
+            </p>
+
+            <p>
+                <br></br>
+                <input name="Delete" type="submit" value="Delete" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+
+
+}
+

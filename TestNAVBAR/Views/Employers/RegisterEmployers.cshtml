@@ -1,0 +1,165 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:11px">Employers: @ViewData["recordid"]</h4>
+
+
+<script language="javascript" type="text/javascript">
+  $(document).ready(function() {
+  var a="";
+   if(navigator.userAgent.indexOf("Firefox") != -1 )
+    {
+         //alert('Firefox');
+         a='firefox';
+    }
+
+$(function () {
+var b=a;
+if (a == 'firefox') {
+    $('.date-picker').datepicker({ dateFormat: 'dd-mm-yy' });
+}else{
+    $('#StartDate').datepicker({ dateFormat: 'dd-mm-yy' });
+}
+        // This will make every element with the class "date-picker" into a DatePicker element
+
+    });
+
+});
+</script>
+<script language="javascript" type="text/javascript">
+
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to register the employer");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+
+</script>
+
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.RegisteredChurchUserApproved;
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Create Employer</legend>
+            <p>
+
+                <label>Company Name</label>
+                @Html.TextBox("companyname", @ViewData["companyname"])
+                <label></label>
+
+            </p>
+            <p>
+                <br></br>
+                <label>Website</label>
+                @Html.TextBox("website", @ViewData["website"])
+                <label></label>
+
+            </p>
+            <p>
+                <br></br>
+                <label>contact Person</label>
+                @Html.TextBox("HRcontact", @ViewData["HRcontact"])
+                <label></label>
+
+            </p>
+            <p>
+                <br></br>
+                <label>email</label>
+                @Html.TextBox("HRemail", @ViewData["HRemail"])
+                <label></label>
+            </p>
+            <p>
+                <br></br>
+                <label>phone</label>
+                @Html.TextBox("phoneno", @ViewData["phoneno"])
+                <label></label>
+            </p>  
+            
+            <p>
+                <br></br>
+                <label>Location</label>
+                @Html.TextBox("Physicaladdress", @ViewData["Physicaladdress"])
+                <label></label>
+            </p>    
+            
+            <p>
+                <br></br>
+                <label>Can process schedule</label>
+                @Html.CheckBox("CanprocessSalary", true, new { @onchange = "ChangeCallback(this.value);" })
+                @*@Html.CheckBox("CanprocessSalary", @ViewData["CanprocessSalary"])*@
+                <label></label>
+            </p>  
+            
+            <p>
+                <br></br>
+                <label>Active</label>
+                @Html.CheckBox("active", true, new { @onchange = "ChangeCallback(this.value);" })
+                @*@Html.CheckBox("CanprocessSalary", @ViewData["CanprocessSalary"])*@
+                <label></label>
+            </p>   
+            
+            <p>
+                <br></br>
+                <label>Salary Date</label>
+               
+                 @Html.TextBoxFor(model => bp.startdate, "", new { @class = "form-control date-picker datepicker", placeholder = "Enter start date here", type = "date" })
+                <label></label>
+            </p>
+
+            <p>
+                <br></br>
+                <label>collection A/C</label>
+                @Html.TextBox("collectionac", @ViewData["collectionac"])
+                <label></label>
+            </p>    
+            
+            <p>
+                <br></br>
+                <label>collection fee</label>
+                @Html.TextBox("collectionfee", @ViewData["collectionfee"])
+                <label></label>
+            </p>   
+            
+            <p>
+                <br></br>
+                <label>Company Account</label>
+                @Html.TextBox("companyAccount", @ViewData["companyAccount"])
+                <label></label>
+            </p>           
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="Approve" type="submit" value="Create" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+
+        </fieldset>
+
+
+    </div>
+
+
+
+}
+

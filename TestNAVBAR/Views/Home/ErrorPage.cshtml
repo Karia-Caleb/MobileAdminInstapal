@@ -1,0 +1,15 @@
+﻿
+<h5>Transaction Booking T24</h5>
+    @using (Html.BeginForm())
+    {
+     FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info">
+      <fieldset>
+        <legend>Message:</legend>
+             <label>Error booking the transaction.</label>
+       </fieldset>
+   </div>
+        <div>&nbsp</div>
+   }

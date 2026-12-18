@@ -1,0 +1,150 @@
+﻿
+
+<h4 class="content-wrapper" style="padding-bottom:11px">Review Loan: @ViewData["recordid"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+
+            function getValue(){
+               var retVal = prompt("Are you sure you want to approve/reject this particular amount ?Enter your Reasons for approval/Rejection  here: ", "Please enter your reasons here");
+               
+
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    var results = bp.getloanexcessamt(Session["userphonex2"].ToString());
+
+    Session["overpayment"] = results;
+
+    //----------------------------
+
+
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Review Loan</legend>
+
+            <p>
+                @Html.Hidden("id", @ViewData["id"])
+                <label> First Name</label>
+                @Html.TextBox("firstname", @ViewData["firstname"], new { @readonly = "readonly" })
+
+                <label> Other  Names</label>
+                @Html.TextBox("lastname", @ViewData["lastname"], new { @readonly = "readonly" })
+
+            </p>
+              <p>
+                    <br></br>
+                    <label> ID Number</label>
+                    @Html.TextBox("idno", @ViewData["idno"], new { @readonly = "readonly" })
+
+                    <label> Phone Numberr</label>
+                    @Html.TextBox("phonenumber", @ViewData["phonenumber"], new { @readonly = "readonly" })
+
+              </p>
+            <p>
+                <br></br>
+                <label>Borrow Date</label>
+                @Html.TextBox("borrowdate", @ViewData["borrowdate"], new { @readonly = "readonly" })
+                <label>Loan Amount</label>
+                @Html.TextBox("loanamount", @ViewData["loanamount"], new { @readonly = "readonly" })
+                  <label>Net Amount</label>
+                  @Html.TextBox("netamount", @ViewData["netamount"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label> Loan Code</label>
+                @Html.TextBox("loancode", @ViewData["loancode"], new { @readonly = "readonly" })
+                <label> Loan Type</label>
+                @Html.TextBox("loantype", @ViewData["loantype"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label> Loan Ref</label>
+                @Html.TextBox("loanref", @ViewData["loanref"], new { @readonly = "readonly" })
+
+                <label> Device Name</label>
+                @Html.TextBox("devicename", @ViewData["devicename"], new { @readonly = "readonly" })
+            </p>
+              <p>
+                    <br></br>
+                    <div style="font-weight: bold;">Kindly fill in all the details, regardless of the Accept or Reject state. * Enter the amount without including commas e.g 50000 instead of 50,000.</div>
+                    <label> Amount  Applied</label>
+                    @Html.TextBox("principle", @ViewData["principle"], new { @readonly = "readonly" })
+
+                    <label>Amount to Disburse</label>
+                    @Html.TextBox("amounttodisburse", @ViewData["amounttodisburse"]);
+              </p>
+            <p>
+                <br></br>
+                <label>Accept Reject Flag</label>
+                @Html.DropDownList("selectedAR", bp.ARList, new { @onchange = "ChangeCallback(this.value);" })
+                <label></label>
+
+            </p>
+            <p>
+                <br></br>
+                <label>HR Comments</label>
+                @Html.TextArea("Hrcomments", new { rows = 4, cols = 20 })
+                <label></label>
+            </p>
+            <br></br>
+            <br></br>
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="Approve" type="submit" value="Save" id="AuthoriseButton" onclick="javascript:return Postsubmit()" />
+                <input type="Button" value="sendsms to client" onclick="window.location.href='@Url.Action("SendMessagephone_loans",new {myParam = @ViewData["phonenumber"]})'" style=" font-size:" 1.2em" />
+            </p>
+            
+        </fieldset>
+    </div>
+    
+}
+

@@ -1,0 +1,84 @@
+﻿@{
+    //Layout = null;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model TestNAVBAR.Models.CardRequestB
+
+<legend><h4>One Time Login Password</h4></legend><br>
+<script language="javascript" type="text/javascript">
+function backButtonOverride()
+{
+    setTimeout("backButtonOverrideBody()", 1);
+}
+
+function backButtonOverrideBody()
+{
+    // Works if we backed up to get here
+    try
+    {
+        window.history.forward(1);
+    }
+    catch (e)
+    {
+        // OK to ignore
+    }
+    // Every quarter-second, try again. The only
+    // guaranteed method for Opera, Firefox,
+    // and Safari, which don't always call
+    // onLoad but *do* resume any timers when
+    // returning to a page
+    setTimeout("backButtonOverrideBody()", 1000);
+}
+
+if (window.addEventListener) // W3C standard
+{
+    window.addEventListener('load', backButtonOverride, false); // NB **not** 'onload'
+}
+else if (window.attachEvent) // Microsoft
+{
+    window.attachEvent('onload', backButtonOverride);
+}
+
+</script>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+
+    @using (Html.BeginForm())
+    {
+     FormCollection collection = (FormCollection)ViewData["collection"];
+     @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info">
+	<br>
+      <fieldset>
+        <legend>Provide the OTP send to your email or Phone</legend>
+         <p>
+             <label>OTP:</label>
+                @Html.TextBox("otpassword", @ViewData["otpassword"])</p><p>
+          <br></br><br></br>
+          <input type="submit" value="Proceed" /></p>
+     </fieldset>
+   </div>
+   <br></br>
+        <div>&nbsp</div>
+   }

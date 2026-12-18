@@ -1,0 +1,227 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:11px">Loan Repayments: @ViewData["recordid"]</h4>
+
+
+<script language="javascript" type="text/javascript">
+  $(document).ready(function() {
+  var a="";
+   if(navigator.userAgent.indexOf("Firefox") != -1 )
+    {
+         //alert('Firefox');
+         a='firefox';
+    }
+
+$(function () {
+var b=a;
+if (a == 'firefox') {
+    $('.date-picker').datepicker({ dateFormat: 'dd-mm-yy' });
+}else{
+    $('#StartDate').datepicker({ dateFormat: 'dd-mm-yy' });
+}
+        // This will make every element with the class "date-picker" into a DatePicker element
+
+    });
+
+});
+</script>
+<script language="javascript" type="text/javascript">
+
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to upload  this file");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+
+
+      function Postsubmitcomitt() {
+          var result = confirm("Are you sure you want to committ  the payments.This process is irreversable.");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+
+</script>
+
+<script>
+   function showDialog(openFileDialog) {
+       document.getElementById(openFileDialog).click();
+   }
+   function fileName(openFileDialog) {
+       return document.getElementById(openFileDialog).value;
+   }
+   function hasFile(openFileDialog) {
+       return document.getElementById(openFileDialog).value != "";
+   }
+   function fileNameWithoutFakePath(openFileDialog) {
+       var fileName = document.getElementById(openFileDialog).value;
+       return fileName.substr(fileName.lastIndexOf('\\') + 1);
+   }
+   function fakePathWithoutFileName(openFileDialog) {
+       var fileName = document.getElementById(openFileDialog).value;
+       return fileName.substr(0, fileName.lastIndexOf('\\'));
+   }
+</script>
+
+
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.Tb_Salarycheckoff;
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Process Payment</legend>
+              <p>
+                  
+                    <a href="http://localhost:41624/SalaryAdvance/Indexx" style="color:red">Upload Repayments File</a>
+              </p>
+
+            <p>
+                <br></br>
+              <label>Employer</label>
+                @Html.DropDownList("selectedEmployer", bp.employerslist, new { @onchange = "ChangeCallback(this.value);" })
+                <label></label>
+            </p>
+
+          
+
+            <legend>Process status</legend>
+            <p>
+
+                <br></br>
+                
+                <div style="font-weight: bold;">Process status:@ViewData["status"]</div>
+           
+            </p>
+
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="upload" type="submit" value="Upload" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+
+               
+               
+            </p>
+
+
+            <p>
+                <br></br>
+                <div style="font-weight: bold;">Kindly ensure that the entries are verified before committing the payments</div>
+                  <br></br>
+                <label>Total Payments</label>
+                @Html.TextBox("amount", @ViewData["amount"], new { @readonly = "readonly" })
+                <label></label>
+
+            </p>
+
+            @if (listusers != null && listusers.Count > 0)
+            {
+                <div style="width:100%;margin-left:20px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;border: 1px solid;clear: both;margin: 0 auto;max-width: 1320px;">
+                    <table id="MyTable" class="display" cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Phone No:
+                                </th>
+
+                                <th>
+                                    ID No:
+                                </th>
+
+                                <th>
+                                    Employee No
+                                </th>
+                                <th>
+                                    Repay amount
+                                </th>
+                                <th>
+                                    Loan Amount
+                                </th>
+                                <th>
+                                    Names
+                                </th>
+
+                                <th>
+                                    Remarks
+                                </th>
+
+                                <th>
+                                    Uploaded By
+                                </th>
+                                <th>
+                                    Uploaded date
+                                </th>
+
+                                <th>
+                                    Expected AMT
+                                </th>
+
+                                <th>
+                                   Contains Variance
+                                </th>
+
+                                <th>
+                                    Variance
+                                </th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < listusers.Count; ++i)
+                            {
+                                var item = listusers[i];
+                                <tr>
+                                    <td>@item["PhoneNum"]</td>
+                                    <td>@item["IdNum"]</td>
+                                    <td>@item["StaffNum"]</td>
+                                    <td>@item["Amount"]</td>
+                                    <td>@item["Balance"]</td>
+                                    <td>@item["Name"]</td>
+                                    <td>@item["Remarks"]</td>
+                                    <td>@item["actionedby"]</td>
+                                    <td>@item["uploaddate"]</td>
+                                    <td>@item["Expectedamt"]</td>
+                                    <td>@item["hasVariance"]</td>
+                                    <td>@item["Variance"]</td>
+
+
+                                    
+
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                </div>
+
+            }
+                
+</fieldset>
+    </div>
+
+   
+}

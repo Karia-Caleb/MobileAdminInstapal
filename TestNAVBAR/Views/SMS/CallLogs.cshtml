@@ -1,0 +1,135 @@
+﻿@model TestNAVBAR.Models.ListDatabaseElements
+
+<h4 class="content-wrapper" style="padding-bottom:10px">Call Logs Data</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.12.3.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script>
+
+<script language="javascript" type="text/javascript">
+
+$(document).ready(function() {
+    $('#MyTable').DataTable({
+        "aLengthMenu": [[100, 400, , 800, 1000, -1], [100, 400, 800, 1000, "ALL"]],
+        "iDisplayLength": 800,
+        initComplete: function () {
+            this.api().columns().every( function () {
+                var column = this;
+                var select = $('<select><option value=""></option></select>')
+                    .appendTo( $(column.footer()).empty() )
+                    .on( 'change', function () {
+                        var val = $.fn.dataTable.util.escapeRegex(
+                            $(this).val()
+                        );
+                //to select and search from grid
+                        column
+                            .search( val ? '^'+val+'$' : '', true, false )
+                            .draw();
+                    } );
+
+                column.data().unique().sort().each( function ( d, j ) {
+                    select.append( '<option value="'+d+'">'+d+'</option>' )
+                } );
+            } );
+        }
+    } );
+} );
+</script>
+
+    @using (Html.BeginForm())
+    {
+        FormCollection collection = (FormCollection)ViewData["collection"];
+        TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+        List<Dictionary<string, object>> listusers = bp.CallLogs;
+        List<string> errors = (List<string>)ViewData["ModelErrors"];
+        ViewData["ModelErrors"] = null;
+        if (errors != null)
+        {
+            for (int i = 0; i < errors.Count; ++i)
+            {
+                var item = errors[i];
+                <div class="message-info content-wrapper " style="color:red;border:none;">
+                    <ul>
+                        <li>@Html.Encode(item)</li>
+                    </ul>
+
+                </div>
+            }
+        }
+        //Html.RenderAction("CallLogDates","SMS");
+        Html.RenderAction("CallLogDates", "SMS");
+
+     @Html.AntiForgeryToken()
+     @Html.ValidationSummary(true)
+     
+        if (listusers != null && listusers.Count > 0)
+        {
+          <div  style="width:1228px;margin-left:20px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;border: 1px solid;clear: both;margin: 0 auto;max-width: 1320px;">      
+              <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                  <thead>
+                      <tr>
+                          <th>
+                              Phone No:
+                          </th>
+                          <th>
+                              Call Date
+                          </th>
+                          <th>
+                              Duration
+                          </th>
+                          <th>
+                              Call Type
+                          </th>
+                          <th>
+                              Customer Phone
+                          </th>
+                          <th>
+                              Date Logged
+                          </th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      @for (int i = 0; i < listusers.Count; ++i)
+                      {
+                          var item = listusers[i];
+                          <tr>
+                              <td>@item["phonenumber"]</td>
+                              <td>@item["calldate"]</td>
+                              <td>@item["duration"]</td>
+                              <td>@item["calltype"]</td>
+                              <td>@item["customerphone"]</td>
+                              <td>@item["datelogged"]</td>
+                          </tr>
+                      }
+                  </tbody>
+              </table>
+           </div>
+        }    
+ <br></br>
+<br></br>	
+<br></br>
+<br></br>
+<br></br>
+<br></br>
+
+    }

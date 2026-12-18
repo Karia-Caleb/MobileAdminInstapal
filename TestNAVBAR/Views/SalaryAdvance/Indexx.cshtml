@@ -1,0 +1,119 @@
+﻿@model IEnumerable<TestNAVBAR.Models.FileModel>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>File Upload and Management</title>
+    <style type="text/css">
+        body {
+            font-family: Arial;
+            font-size: 10pt;
+        }
+
+        table {
+            border: 1px solid #ccc;
+            border-collapse: collapse;
+            background-color: #fff;
+        }
+
+            table th {
+                background-color: #013a4b;
+                color: #fff;
+                font-weight: bold;
+            }
+
+            table th, table td {
+                padding: 5px;
+                border: 1px solid #fff;
+            }
+
+            table, table table td {
+                border: 0px solid #ccc;
+            }
+    </style>
+</head>
+<body>
+
+    <!-- Form to Upload File -->
+    @using (Html.BeginForm("Indexx", "SalaryAdvance", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <input type="file" name="postedFile" />
+        <input type="submit" id="btnUpload" value="Upload" />
+    }
+
+    <!-- Form to Download File (hidden field for file ID) -->
+    @using (Html.BeginForm("DownloadFile", "SalaryAdvance", FormMethod.Post))
+    {
+        <div style="margin-left:100px">
+            <br />
+            <input type="hidden" id="hfFileId" name="FileId" style="margin-left:10px" />
+            <input type="submit" id="btnDownload" value="Download" style="display:none;margin-left:10px" />
+        </div>
+    }
+
+    <hr />
+
+    <!-- Display the List of Files -->
+    <div style="width:1228px; margin-left:20px; margin-right:20px; padding-top:10px; padding-left:5px; padding-right:5px; padding-bottom:10px; border:1px solid; clear:both; margin:0 auto; max-width:1320px;">
+        <table class="display" cellspacing="0" width="1228px">
+            <tr>
+                <th style="width:120px">File Name</th>
+                <th style="width:80px">Download</th>
+                <th style="width:80px">Action Delete</th>
+
+            </tr>
+
+            @if (Model.Count() > 0)
+            {
+                foreach (var file in Model)
+                {
+                    <tr>
+                        <td>@file.Name</td>
+                        <td><a href="javascript:;" onclick="DownloadFile(@file.Id)">Download</a></td>
+                        <td><a href="javascript:;" onclick="DeleteFile(@file.Id)">Delete File</a></td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3">No files available.</td>
+                </tr>
+            }
+        </table>
+    </div>
+
+    <!-- JQuery and JavaScript for handling download and delete actions -->
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script type="text/javascript">
+        function DownloadFile(fileId) {
+            // Set the file ID in hidden field and submit the form for download
+            $("#hfFileId").val(fileId);
+            $("#btnDownload")[0].click();
+        }
+
+        function DeleteFile(fileId) {
+            // Confirm before deleting the file
+            if (confirm("Are you sure you want to delete this file?")) {
+                $.ajax({
+                    url: '/SalaryAdvance/DeleteFile',  // Adjust URL if needed
+                    type: 'POST',
+                    data: { fileId: fileId },
+                    success: function (response) {
+                        if (response.success) {
+                            alert(response.message);
+                            location.reload();  // Reload the page to update the file list
+                        } else {
+                            alert("Error: " + response.message);
+                        }
+                    },
+                    error: function () {
+                        alert("An error occurred while deleting the file.");
+                    }
+                });
+            }
+        }
+    </script>
+</body>
+</html>

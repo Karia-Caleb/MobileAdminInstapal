@@ -1,0 +1,64 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:10px">View CallLog: @ViewData["recordid"]</h4>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to view the CallLogs? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Admin User Approval</legend>
+            <p>
+                @Html.Hidden("id", @ViewData["id"])
+                <label>Phone No</label>
+                @Html.TextBox("phonenumber", @ViewData["phonenumber"], new { @readonly = "readonly" })
+                
+            </p>
+
+            <p>
+                <br></br>
+                <label>Call Date</label>
+                @Html.TextBox("calldate", @ViewData["calldate"], new { @readonly = "readonly" })
+               
+            </p>
+            <p>
+                <br></br>
+                <label>Duration</label>
+                @Html.TextBox("duration", @ViewData["duration"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Call Type</label>
+                @Html.TextBox("calltype", @ViewData["calltype"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Customer Phone</label>
+                @Html.TextBox("customerphone", @ViewData["customerphone"], new { @readonly = "readonly" })              
+            </p>
+            <p>
+                <br></br>
+                <label>Date Logged</label>
+                @Html.TextBox("date logged", @ViewData["datelogged"], new { @readonly = "readonly" })
+           </p>
+           
+            <p>
+                <br></br>
+                <input name="Approve" type="submit" value="Approve" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+
+
+}
+

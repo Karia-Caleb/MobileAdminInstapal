@@ -1,0 +1,77 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:10px">Create New Court Account</h4>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to Register the Utility Company?");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+
+    @Html.AntiForgeryToken()
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+
+            @Html.ValidationSummary()
+            <legend>Create Station</legend>
+            <p>
+                <label>StationName</label>
+                @Html.TextBox("StationName", @ViewData["StationName"])
+                <label></label>
+                <label>StationCode</label>
+                @Html.TextBox("stationcode", @ViewData["stationcode"])
+            </p>
+            <p>
+                <br></br>
+                <label>StationURL</label>
+                @Html.TextBox("churchurl", @ViewData["churchurl"])
+                <label></label>
+                <label>stationmanager</label>
+                @Html.TextBox("stationmanager", @ViewData["stationmanager"])
+            </p>
+            <p>
+                <br></br>
+                <label>Manager Email</label>
+                @Html.TextBox("managersemail", @ViewData["managersemail"])
+                <label></label>
+                <label>Manager Mobile</label>
+                @Html.TextBox("managersmobile", @ViewData["managersmobile"])
+            </p>
+            <p>
+                <br></br>
+
+                <input name="Approve" type="submit" value="Create" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+
+        </fieldset>
+
+
+    </div>
+            <div></div>
+
+
+}
+

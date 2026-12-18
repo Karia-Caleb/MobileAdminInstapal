@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>User Login</title>
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/bootstrap-responsive.min.css" rel="stylesheet">
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+
+    <!-- Google Fonts for custom font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Styles */
+        body {
+            background: url('https://assets.website-files.com/6135c6db8bcea3eb76fbf0b6/635a4e72cd8f80e738d3c9c0_Salary-Advance-For-Employees%20(1).jpg') no-repeat center center fixed; background-size: cover;
+            min-height: 100vh; /* Ensure the background covers the entire screen height */
+            display: flex;
+            justify-content: center; /* Center the container horizontally */
+            align-items: center; /* Center the container vertically */
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .portal-header {
+            font-family: 'Poppins', sans-serif; /* Unique font */
+            font-weight: 900; /* Boldest weight */
+            font-size: 36px; /* Larger size */
+            color: #ff6f61; /* Bright color */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3); /* Shadow effect */
+        }
+
+        .content-wrapper {
+            background: rgba(255, 255, 255, 0.8); /* Slightly transparent background for readability */
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+            width: fit-content;
+            max-width: 100%; /* Ensure it doesn't exceed the body width */
+            margin: 0 auto;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        .logo {
+            height: 60px;
+            width: 60px;
+            margin-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div style="color:white; font-size:24px; font-weight:bold; display: flex; align-items: center; justify-content: center; margin-top: 20px;">
+                <img class="logo" src="~/Content/images/instapal.png">
+                <span class="portal-header">
+                    Instapal Administration Portal
+                </span>
+            </div>
+        </header>
+    </div>
+
+    <!-- Content goes here -->
+    <div id="body">
+        <section class="content-wrapper main-content clear-fix">
+            @RenderBody()
+        </section>
+    </div>
+
+    <!-- Le javascript -->
+    @Scripts.Render("~/bundles/jquery")
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,143 @@
+﻿@model TestNAVBAR.Models.ListDatabaseElements
+
+<h4 class="content-wrapper">Approve Employer System Users</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.12.3.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script>
+
+<script language="javascript" type="text/javascript">
+
+$(document).ready(function() {
+    $('#MyTable').DataTable({
+        "aLengthMenu": [[100, 400, , 800, 1000, -1], [100, 400, 800, 1000, "ALL"]],
+        "iDisplayLength": 800,
+        initComplete: function () {
+            this.api().columns().every( function () {
+                var column = this;
+                var select = $('<select><option value=""></option></select>')
+                    .appendTo( $(column.footer()).empty() )
+                    .on( 'change', function () {
+                        var val = $.fn.dataTable.util.escapeRegex(
+                            $(this).val()
+                        );
+                //to select and search from grid
+                        column
+                            .search( val ? '^'+val+'$' : '', true, false )
+                            .draw();
+                    } );
+
+                column.data().unique().sort().each( function ( d, j ) {
+                    select.append( '<option value="'+d+'">'+d+'</option>' )
+                } );
+            } );
+        }
+    } );
+} );
+</script>
+
+<script language="javascript" type="text/javascript">
+  $(document).ready(function() {
+  var a="";
+   if(navigator.userAgent.indexOf("Firefox") != -1 )
+    {
+         //alert('Firefox');
+         a='firefox';
+    }
+
+$(function () {
+var b=a;
+if (a == 'firefox') {
+    $('.date-picker').datepicker({ dateFormat: 'dd-mm-yy' });
+}else{
+    $('#StartDate').datepicker({ dateFormat: 'dd-mm-yy' });
+}
+        // This will make every element with the class "date-picker" into a DatePicker element
+
+    });
+
+});
+</script>
+
+
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.employers;
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+
+    if (listusers != null && listusers.Count > 0)
+    {
+        <div style="width:1228px;margin-left:30px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 0px;border: 1px solid;clear: both;margin: 0 auto;max-width: 1330px;">
+
+            <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                <thead>
+                    <tr>
+                        <th style="width:80px">
+                            Approve
+                        </th>
+                        <th style="width:80px">
+                            Reject
+                        </th>
+
+                        <th style="width:80px">
+                            companyname
+                        </th>
+
+                                           </tr>
+
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < listusers.Count; ++i)
+                    {
+                        var item = listusers[i];
+                        <tr>
+                            <td>@Html.ActionLink("Approve", "approveremployer", new { id = @item["ID"] })</td>
+                            <td>@Html.ActionLink("Reject", "rejectemployer", new { id = @item["ID"] })</td>
+                            <td>@item["companyname"]</td>
+                            
+
+                        </tr>
+
+                    }
+
+                </tbody>
+
+            </table>
+
+            @*<fieldset class="small">
+                <input type="submit" value="Authorise" />
+                </fieldset>*@
+
+
+        </div>
+    }
+
+
+
+}
+
+

@@ -1,0 +1,123 @@
+﻿<h4 class="content-wrapper" style="padding-bottom:11px">Create New Bank: @ViewData["recordid"]</h4>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to create the Bank?");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.RegisterBanks;
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="message-info content-wrapper" style="width:1228px;margin-left:20px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;border: 4px solid;clear: both;margin: 0 auto;max-width:1320px;">
+        <fieldset>
+            <legend>Create Bank</legend>
+            <p>
+                <br></br>
+                <label>Bankname</label>
+                @Html.TextBox("Bankname", @ViewData["Bankname"])
+                <label></label>
+            </p>
+
+            <p>
+                <br></br>
+                <label>Location</label>
+                @Html.TextBox("Location", @ViewData["Location"])
+                <label></label>
+            </p>
+            <p>
+                <br></br>
+                <label>Bankcode</label>
+                @Html.TextBox("Bankcode", @ViewData["Bankcode"])
+                <label></label>
+            </p>
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="Approve" type="submit" value="Create" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+
+        </fieldset>
+
+
+    </div>
+
+    if (listusers != null && listusers.Count > 0)
+    {
+        <div style="width:1228px;margin-left:20px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;border: 1px solid;clear: both;margin: 0 auto;max-width: 1320px;">
+            <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                <thead>
+                    <tr>
+                        <th>
+                            Modify:
+                        </th>                   
+                        <th>
+                            Bankname:
+                        </th>
+                        <th>
+                            Location:
+                        </th>
+                        <th>
+                            Bankcode:
+                        </th>
+                        <th>
+                            CreateBy:
+                        </th>
+                        <th>
+                            DateCreated:
+                        </th>
+                    </tr>
+                <tbody></tbody>
+                <tbody>
+
+                    @for (int i = 0; i < listusers.Count; ++i)
+                    {
+                        var item = listusers[i];
+                        <tr>
+                            @*<td>@Html.ActionLink("View", "ViewDrivers", new { id = @item["DriverId"] })</td>*@
+                            @*<td>@Html.ActionLink("Modify", "ModifyInsurance", new { id = @item["name"] })</td>*@
+                            <td>@Html.ActionLink("Delete", "DeleteBank", new { id = @item["Bankname"] })</td>  
+                            <td>@item["Bankname"]</td>
+                            <td>@item["Location"]</td>
+                            <td>@item["Bankcode"]</td>
+                            <td>@item["CreateBY"]</td>
+                            <td>@item["CreateDate"]</td>
+
+                            @*<td><input type="Button" value="sendsms" onclick="window.location.href='@Url.Action("SendMessagephone",new { myParam = @item["Mobilenumber"] })'" style=" font-size:" 1.2em"=1.2em" /></td>*@
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+}
+
+
+
+

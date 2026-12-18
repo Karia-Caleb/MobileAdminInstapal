@@ -1,0 +1,598 @@
+﻿
+@using Newtonsoft.Json;
+
+
+
+@{
+    string instapal = "";
+
+    instapal = System.Configuration.ConfigurationManager.AppSettings["instapal"];
+
+}
+
+@model TestNAVBAR.Models.ListDatabaseElements
+
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+
+    var results = bp.LoansForReview360xdashboard();
+    var res = results.Split('|');
+    Session["appliedloans"] = res[0];
+    Session["loansverified"] = res[1];
+    Session["loansdisuburesd"] = res[2];
+    Session["shoppingsummary"] = res[3];
+    Session["loansrejected"] = res[4];
+    Session["totaldisbursed"] = res[6];
+    Session["shoppingdisbursed"] = res[5];
+    Session["smsinquiries"] = bp.inquiries();
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+
+
+
+
+
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+
+}
+
+
+
+
+@if (HttpContext.Current.Session["Employerid"].ToString() == "11")
+
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> disbursedSalaryData = bp.DisbursedSalaryAdvance;
+    List<Dictionary<string, object>> clientUsersLength = bp.RegisteredChurchUserApproveddates;
+    List<Dictionary<string, object>> advancedSalary = bp.DisbursedSalaryAdvance;
+    List<Dictionary<string, object>> loanApplied = bp.AppliedLoans;
+    List<Dictionary<string, object>> pendingReview = bp.AppliedAdvances;
+    List<Dictionary<string, object>> rejectedLoansData = bp.RejectedByHRLoans;
+    List<Dictionary<string, object>> verifiedloans = bp.AcceptedByHRLoans;
+
+    <div style="width: 1228px; margin: 20px auto; padding: 10px; border: 1px solid #ccc; background-color: #ffffff;">
+        <!-- Quick Info Section -->
+        <p style="font-size: 20px; text-align: center; color: #333;"><b>Quick Info Section</b></p>
+        <hr style="width: 1200px; border-color: #ddd;" />
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between;">
+            <!-- Pending Review -->
+            @if (pendingReview != null && pendingReview.Count > 0)
+            {
+                <div style="width: 200px; height: 100px; background-color: #4CAF50; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <div class="alert alert-danger text-center" style="width: 100%; height: 100%; background-color: #4CAF50; color: white; border-radius: 8px;">
+                        <i class="fa fa-calendar fa-2x"></i>&nbsp;
+                        <b><a href="/SalaryAdvance/AppliedSalaryAdvance" style="color: yellow;">@pendingReview.Count()</a></b><br />Pending Approved
+                    </div>
+                </div>
+            }
+            <!-- Loans Applied -->
+            @if (loanApplied != null && loanApplied.Count > 0)
+            {
+                <div style="width: 200px; height: 100px; background-color: #2196F3; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <div class="alert alert-danger text-center" style="width: 100%; height: 100%; background-color: #2196F3; color: white; border-radius: 8px;">
+                        <i class="fa fa-calendar fa-2x"></i>&nbsp;
+                        <b><a href="/Loans/AppliedLoans" style="color: yellow;">@loanApplied.Count()</a></b><br />Loans Applied
+                    </div>
+                </div>
+            }
+            <!-- Verified Loans -->
+            <div style="width: 200px; height: 100px; background-color: #FF9800; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                <div class="alert alert-danger text-center" style="width: 100%; height: 100%; background-color: #FF9800; color: white; border-radius: 8px;">
+                    <i class="fa fa-calendar fa-2x"></i>&nbsp;
+                    <b><a href="/SalaryAdvance/AcceptedByHRloans" style="color: yellow;">@verifiedloans.Count()</a></b><br />Verified Loans
+                </div>
+            </div>
+            <!-- Disbursed Salary -->
+            @if (disbursedSalaryData != null && disbursedSalaryData.Count > 0)
+            {
+                <div style="width: 200px; height: 100px; background-color: #8BC34A; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <div class="alert alert-success text-center" style="width: 100%; height: 100%; background-color: #8BC34A; color: white; border-radius: 8px;">
+                        <i class="fa fa-beer fa-2x"></i>&nbsp;
+                        <b><a href="/SalaryAdvance/SalaryAdvanceDisbursed" style="color: yellow;">@disbursedSalaryData.Count()</a></b><br />Loans Disbursed
+                    </div>
+                </div>
+            }
+            <!-- Rejected Loans -->
+            @if (rejectedLoansData != null && rejectedLoansData.Count > 0)
+            {
+                <div style="width: 200px; height: 100px; background-color: #F44336; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <div class="alert alert-danger text-center" style="width: 100%; height: 100%; background-color: #F44336; color: white; border-radius: 8px;">
+                        <i class="fa fa-calendar fa-2x"></i>&nbsp;
+                        <b><a href="/SalaryAdvance/RejectedByHRLoans" style="color: yellow;">@rejectedLoansData.Count()</a></b><br />Rejected Loans
+                    </div>
+                </div>
+            }
+            <!-- Amount Transacted -->
+            <div style="width: 200px; height: 100px; background-color: #FF5722; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                <div class="alert alert-success text-center" style="width: 100%; height: 100%; background-color: #FF5722; color: white; border-radius: 8px;">
+                    <i class="fa fa-beer fa-2x"></i>&nbsp;
+                    <b><a href="#" style="color: yellow;">Ksh: @Session["totaldisbursed"]</a></b><br />Amount Transacted
+                </div>
+            </div>
+            <!-- Customer Enquiries -->
+            <div style="width: 200px; height: 100px; background-color: #9C27B0; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                <div class="alert alert-danger text-center" style="width: 100%; height: 100%; background-color: #9C27B0; color: white; border-radius: 8px;">
+                    <i class="fa fa-beer fa-2x"></i>&nbsp;
+                    <b><a href="#" style="color: yellow;">@Session["smsinquiries"]</a></b><br />Customer Enquiries
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Charts Section -->
+    <div style="width: 1228px; margin: 20px auto; padding: 10px; background-color: #f9f9f9; border: 1px solid #ccc; border-radius: 8px;">
+        <p style="font-size: 20px; text-align: center; color: #333;"><b>Data Visualization</b></p>
+        <hr style="border-color: #ddd;" />
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+            <!-- Bar Chart: Pending Reviews -->
+            <div style="width: 100%; height: 300px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <canvas id="barChart"></canvas>
+            </div>
+            <!-- Line Chart: Loans Applied -->
+            <div style="width: 100%; height: 300px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <canvas id="lineChart"></canvas>
+            </div>
+            <!-- Pie Chart: Verified Loans -->
+            <div style="width: 100%; height: 300px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <canvas id="pieChart"></canvas>
+            </div>
+            <!-- Doughnut Chart: Disbursed Salary -->
+            <div style="width: 100%; height: 300px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <canvas id="doughnutChart"></canvas>
+            </div>
+            <!-- Radar Chart: Rejected Loans -->
+            <div style="width: 100%; height: 300px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <canvas id="radarChart"></canvas>
+            </div>
+            <!-- Bubble Chart: Customer Enquiries -->
+            <div style="width: 100%; height: 300px; background-color: #fff; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
+                <canvas id="bubbleChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+// Chart Data with improved, vibrant colors
+const data = {
+    labels: ['Pending Review', 'Loans Applied', 'Verified Loans', 'Disbursed Salary', 'Rejected Loans', 'Customer Enquiries', 'Amount Transacted'],
+    datasets: [{
+        label: 'Quick Info Data',
+        data: [
+            @pendingReview.Count(),
+            @loanApplied.Count(),
+            @verifiedloans.Count(),
+            @disbursedSalaryData.Count(),
+            @rejectedLoansData.Count(),
+            @Session["smsinquiries"],
+            @Session["totaldisbursed"]
+        ],
+        backgroundColor: [
+            'rgba(255, 0, 0, 0.6)',  // Bright Red
+            'rgba(255, 165, 0, 0.6)',  // Orange
+            'rgba(255, 223, 0, 0.6)',  // Golden Yellow
+            'rgba(0, 255, 0, 0.6)',  // Bright Green
+            'rgba(0, 0, 255, 0.6)',  // Bright Blue
+            'rgba(238, 130, 238, 0.6)',  // Violet
+            'rgba(255, 105, 180, 0.6)'  // Hot Pink
+        ],
+        borderColor: [
+            'rgba(255, 0, 0, 1)',  // Bright Red
+            'rgba(255, 165, 0, 1)',  // Orange
+            'rgba(255, 223, 0, 1)',  // Golden Yellow
+            'rgba(0, 255, 0, 1)',  // Bright Green
+            'rgba(0, 0, 255, 1)',  // Bright Blue
+            'rgba(238, 130, 238, 1)',  // Violet
+            'rgba(255, 105, 180, 1)'  // Hot Pink
+        ],
+        borderWidth: 2
+    }]
+};
+
+// Bar Chart
+const ctxBar = document.getElementById('barChart').getContext('2d');
+new Chart(ctxBar, {
+    type: 'bar',
+    data: data
+});
+
+// Line Chart
+const ctxLine = document.getElementById('lineChart').getContext('2d');
+new Chart(ctxLine, {
+    type: 'line',
+    data: data
+});
+
+// Pie Chart
+const ctxPie = document.getElementById('pieChart').getContext('2d');
+new Chart(ctxPie, {
+    type: 'pie',
+    data: data
+});
+
+// Doughnut Chart
+const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+new Chart(ctxDoughnut, {
+    type: 'doughnut',
+    data: data
+});
+
+// Radar Chart
+const ctxRadar = document.getElementById('radarChart').getContext('2d');
+new Chart(ctxRadar, {
+    type: 'radar',
+    data: data
+});
+
+// Bubble Chart
+const ctxBubble = document.getElementById('bubbleChart').getContext('2d');
+new Chart(ctxBubble, {
+    type: 'bubble',
+    data: data
+});
+    </script>
+
+}
+else
+{
+
+
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> disbursedSalaryData = bp.DisbursedSalaryAdvance;
+    List<Dictionary<string, object>> clientUsersLength = bp.RegisteredChurchUserApproveddates;
+    List<Dictionary<string, object>> advancedSalary = bp.DisbursedSalaryAdvance;
+    List<Dictionary<string, object>> loanApplied = bp.AppliedLoans;
+    List<Dictionary<string, object>> pendingReview = bp.AppliedAdvances;
+    List<Dictionary<string, object>> rejectedLoansData = bp.RejectedByHRLoans;
+
+
+    <div class="container-fluid">
+        <p><b>Quick Info Section</b></p><hr style="width:1200px" />
+
+        <!-- Flex container that fills the width -->
+        <div class="row" style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: nowrap; gap: 10px;">
+
+            @if (clientUsersLength != null && clientUsersLength.Count > 0)
+            {
+                <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                    <div class="alert alert-success text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-beer fa-3x"></i>&nbsp;<b><a href="/User/RegisterUserModifyForClients">@clientUsersLength.Count()</a></b><br />Number of registered staffs
+                    </div>
+                </div>
+            }
+
+            @if (loanApplied != null && loanApplied.Count > 0)
+            {
+                <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                    <div class="alert alert-danger text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-calendar fa-3x"></i>&nbsp;<b><a href="/Loans/AppliedLoans">@loanApplied.Count()</a></b><br />Loans applied
+                    </div>
+                </div>
+            }
+
+            @if (pendingReview != null && pendingReview.Count > 0)
+            {
+                <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                    <div class="alert alert-danger text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-calendar fa-3x"></i>&nbsp;<b><a href="/SalaryAdvance/AppliedSalaryAdvance">@pendingReview.Count()</a></b><br />Pending Approved.
+                    </div>
+                </div>
+            }
+
+            @if (disbursedSalaryData != null && disbursedSalaryData.Count > 0)
+            {
+                <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                    <div class="alert alert-success text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-beer fa-3x"></i>&nbsp;<b><a href="/SalaryAdvance/SalaryAdvanceDisbursed">@disbursedSalaryData.Count()</a></b><br />Loans Disbursed
+                    </div>
+                </div>
+            }
+
+            @if (rejectedLoansData != null && rejectedLoansData.Count > 0)
+            {
+                <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                    <div class="alert alert-danger text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-calendar fa-3x"></i>&nbsp;<b><a href="/SalaryAdvance/RejectedByHRLoans">@rejectedLoansData.Count()</a></b><br />Rejected loans.
+                    </div>
+                </div>
+            }
+
+            <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                <div class="alert alert-danger text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa fa-beer fa-3x"></i>&nbsp;<b><a href="">@Session["smsinquiries"]</a></b><br />Customer Enquiries.
+                </div>
+            </div>
+
+            @if (loanApplied != null && loanApplied.Count > 0)
+            {
+                <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                    <div class="alert alert-success text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-beer fa-3x"></i>&nbsp;<b>
+                            @{
+                                int totalloans = 0;
+                                for (int i = 0; i < loanApplied.Count(); i++)
+                                {
+                                    var item = loanApplied[i];
+                                    int loans = Convert.ToInt32(item["loanamount"]);
+                                    totalloans += loans;
+                                }
+                            }
+                            <a href="/Loans/AppliedLoans">
+                                Ksh: @totalloans.ToString("N0")
+                            </a>
+                        </b><br />Total amount of Applied Loans
+                    </div>
+                </div>
+            }
+
+            @if (advancedSalary != null && advancedSalary.Count > 0)
+            {
+                <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                    <div class="alert alert-success text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa fa-beer fa-3x"></i>&nbsp;<b>
+                            @{
+                                int totalloans = 0;
+                                for (int i = 0; i < advancedSalary.Count(); i++)
+                                {
+                                    var item = advancedSalary[i];
+                                    int loans = Convert.ToInt32(item["loanamount"]);
+                                    totalloans += loans;
+                                }
+                            }
+                            <a href="SalaryAdvance/SalaryAdvanceDisbursed">
+                                Ksh: @totalloans.ToString("N0")
+                            </a>
+                        </b><br />Total amount of Disbursed Loans
+                    </div>
+                </div>
+            }
+
+            <div class="col" style="flex: 1; height: 100px; background-color: blue; display: flex; align-items: center; justify-content: center;">
+                <div class="alert alert-success text-center" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                    <i class="fa fa-beer fa-3x"></i>&nbsp;<b><a href="">Ksh:@Session["totaldisbursed"]</a></b><br />Total Transaction Amount
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script language="javascript" type="text/javascript">
+        function backButtonOverride() {
+            setTimeout("backButtonOverrideBody()", 1);
+        }
+
+        function backButtonOverrideBody() {
+            // Works if we backed up to get here
+            try {
+                window.history.forward(1);
+            }
+            catch (e) {
+                // OK to ignore
+            }
+            // Every quarter-second, try again. The only
+            // guaranteed method for Opera, Firefox,
+            // and Safari, which don't always call
+            // onLoad but *do* resume any timers when
+            // returning to a page
+            setTimeout("backButtonOverrideBody()", 1000);
+        }
+
+        if (window.addEventListener) // W3C standard
+        {
+            window.addEventListener('load', backButtonOverride, false); // NB **not** 'onload'
+        }
+        else if (window.attachEvent) // Microsoft
+        {
+            window.attachEvent('onload', backButtonOverride);
+        }
+
+    </script>
+
+
+
+    @*<script src="https://canvasjs.com/assets/script/canvasjs.min.js"></script>
+        <script type="text/javascript">
+
+        window.onload = function () {
+            var chart = new CanvasJS.Chart("chartContainer", {
+                theme: "theme2",//theme1
+                title:{
+                    text: "Analysis"
+                },
+                animationEnabled: true,   // change to true
+                data: [
+                {
+                    // Change type to "bar", "area", "spline", "pie",etc.
+                    type: "column",
+                    dataPoints: [
+                        { label: "appliedloans",  y: @Session["appliedloans"]  },
+                        { label: "LoansRECEIVED AWAITING HR",  y: @Session["loansRECEIVED AWAITING HR"] },
+                        { label: "DisbursedLoans", y: @Session["loansdisuburesd"]  },
+                        { label: "Rejectedloans", y: @Session["loansrejected"]  },
+                        { label: "ShoppingLoans",  y: @Session["shoppingsummary"]  },
+
+                    ]
+                }
+                ]
+            });
+            chart.render();
+        }
+        </script>
+
+        <body>
+            <P></P>
+            <div id="chartContainer" style="height: 200px; width: 100%;"></div>
+        </body>*@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Charts</title>
+
+        <!-- Link to Bootstrap CSS for styling -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Link to Chart.js for chart rendering -->
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+
+        <!-- Bootstrap container to center the content and prevent overlap, with 1228px width -->
+        <div style="width:1228px; margin: 0 auto; padding-left: 5px; padding-right: 5px; height: auto; clear: both; margin-top: 50px;">
+
+            <!-- First Row: Pie, Bar, and Line Charts -->
+            <div class="row justify-content-center mb-4">
+                <!-- Pie Chart -->
+                <div class="col-md-4 mb-4">
+                    <h3>Loans Statistics</h3>
+                    <canvas id="homepagePieChart" width="250" height="250"></canvas>
+                </div>
+
+                <!-- Bar Chart -->
+                <div class="col-md-4 mb-4">
+                    <h3>Bar Chart</h3>
+                    <canvas id="homepageBarChart" width="250" height="250"></canvas>
+                </div>
+
+                <!-- Line Chart -->
+                <div class="col-md-4 mb-4">
+                    <h3>Line Chart</h3>
+                    <canvas id="homepageLineChart" width="250" height="250"></canvas>
+                </div>
+            </div>
+
+            <!-- Second Row: Doughnut and Polar Area Charts -->
+            <div class="row justify-content-center">
+                <!-- Doughnut Chart -->
+                <div class="col-md-4 mb-4">
+                    <h3>Doughnut Chart</h3>
+                    <canvas id="homepageDoughnutChart" width="250" height="250"></canvas>
+                </div>
+
+                <!-- Polar Area Chart -->
+                <div class="col-md-4 mb-4">
+                    <h3>Polar Area Chart</h3>
+                    <canvas id="homepagePolarAreaChart" width="250" height="250"></canvas>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Include Bootstrap JS for any interactive components -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.min.js"></script>
+
+        <script>
+        // Pie Chart
+        var loansApplied = @Html.Raw(JsonConvert.SerializeObject(loanApplied.Count));
+        var loansDisbursed = @Html.Raw(JsonConvert.SerializeObject(disbursedSalaryData.Count));
+        var loansRejected = @Html.Raw(JsonConvert.SerializeObject(rejectedLoansData.Count));
+        var pendingApproved = @Html.Raw(JsonConvert.SerializeObject(pendingReview.Count));
+
+        var ctxPie = document.getElementById('homepagePieChart').getContext('2d');
+        var homepagePieChart = new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: ['Loans Applied', 'Loans Disbursed', 'Loans Rejected', 'Pending Approved'],
+                datasets: [{
+                    label: 'Sample Data',
+                    data: [loansApplied, loansDisbursed, loansRejected, pendingApproved],
+                    backgroundColor: ['yellow', 'green', 'red', 'blue']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Bar Chart
+        var ctxBar = document.getElementById('homepageBarChart').getContext('2d');
+        var homepageBarChart = new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: ['Loans Applied', 'Loans Disbursed', 'Loans Rejected', 'Pending Approved'],
+                datasets: [{
+                    label: 'Loans Stats Bar Graph',
+                    data: [loansApplied, loansDisbursed, loansRejected, pendingApproved],
+                    backgroundColor: ['yellow', 'green', 'red', 'blue']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Line Chart
+        var ctxLine = document.getElementById('homepageLineChart').getContext('2d');
+        var homepageLineChart = new Chart(ctxLine, {
+            type: 'line',
+            data: {
+                labels: ['Loans Applied', 'Loans Disbursed', 'Loans Rejected', 'Pending Approved'],
+                datasets: [{
+                    label: 'Loans Line Chart',
+                    data: [loansApplied, loansDisbursed, loansRejected, pendingApproved],
+                    borderColor: '#FF6384',
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Doughnut Chart
+        var ctxDoughnut = document.getElementById('homepageDoughnutChart').getContext('2d');
+        var homepageDoughnutChart = new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: ['Loans Applied', 'Loans Disbursed', 'Loans Rejected', 'Pending Approved'],
+                datasets: [{
+                    label: 'Loans Doughnut Chart',
+                    data: [loansApplied, loansDisbursed, loansRejected, pendingApproved],
+                    backgroundColor: ['yellow', 'green', 'red', 'blue']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Polar Area Chart
+        var ctxPolar = document.getElementById('homepagePolarAreaChart').getContext('2d');
+        var homepagePolarAreaChart = new Chart(ctxPolar, {
+            type: 'polarArea',
+            data: {
+                labels: ['Loans Applied', 'Loans Disbursed', 'Loans Rejected', 'Pending Approved'],
+                datasets: [{
+                    label: 'Loans Polar Area Chart',
+                    data: [loansApplied, loansDisbursed, loansRejected, pendingApproved],
+                    backgroundColor: ['yellow', 'green', 'red', 'blue']
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+        </script>
+
+    </body>
+</html>
+
+}

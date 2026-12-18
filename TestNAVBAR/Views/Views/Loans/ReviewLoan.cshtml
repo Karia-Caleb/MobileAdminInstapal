@@ -1,0 +1,86 @@
+﻿<h4 class="content-wrapper" style="padding-bottom:11px">Create New StationUser: @ViewData["recordid"]</h4>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to create the User?");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Review Loan</legend>
+
+            <p>
+                @Html.Hidden("id", @ViewData["id"])
+                <label>Phone No</label>
+                @Html.TextBox("phonenumber", @ViewData["phonenumber"], new { @readonly = "readonly" })
+
+            </p>
+
+            <p>
+                <br></br>
+                <label>Borrow Date</label>
+                @Html.TextBox("borrowdate", @ViewData["borrowdate"], new { @readonly = "readonly" })
+
+            </p>
+            <p>
+                <br></br>
+                <label>Loan Amount</label>
+                @Html.TextBox("loanamount", @ViewData["loanamount"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Loan Balance</label>
+                @Html.TextBox("loanbalance", @ViewData["loanbalance"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Loan Type</label>
+                @Html.TextBox("loantype", @ViewData["loantype"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Review Amount</label>
+                @Html.TextBox("reviewamount", @ViewData["reviewamount"])
+            </p>
+
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="Approve" type="submit" value="Create" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+
+        </fieldset>
+
+
+    </div>
+
+
+
+}
+

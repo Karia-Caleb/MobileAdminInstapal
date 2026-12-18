@@ -1,0 +1,26 @@
+﻿@{
+    Layout = "~/Views/Shared/_BootstrapLayout1.cshtml";
+}
+<script language="javascript" type="text/javascript">
+  function Remove_ScrollBars(){
+  document.documentElement.style.overflow = 'hidden';  // firefox, chrome
+  document.body.scroll = "no"; // ie only
+  }
+
+  window.onload=Remove_ScrollBars();
+  function Postsubmit() {
+  var result = confirm("Are you sure you want to Save the information?");
+  if (result) {
+  return true;
+  } else {
+  return false;
+  }
+  }
+</script>
+<div class="message-info content-wrapper">
+        <h1>Your form data was not saved.</h1>
+    <hgroup class="title">
+        <br /></br>
+       <p> "The user has been rejected successfully."</p>
+          </hgroup>
+</div>

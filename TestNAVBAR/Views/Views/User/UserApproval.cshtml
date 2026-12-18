@@ -1,0 +1,82 @@
+﻿@model TestNAVBAR.Models.ListDatabaseElements
+
+<h4 class="content-wrapper">Approve Registered StationUsers</h4>
+
+    @using (Html.BeginForm())
+    {        
+     FormCollection collection = (FormCollection)ViewData["collection"];
+     TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+     List<Dictionary<string, object>> listusers = bp.RegisteredChurchUsers;
+     @Html.AntiForgeryToken()
+     @Html.ValidationSummary(true)
+     
+        if (listusers != null && listusers.Count > 0)
+        {
+       <div  style="width:100%;margin-left:30px;margin-right:20px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 0px;border: 1px solid;clear: both;margin: 0 auto;max-width: 1330px;">    
+	   	  
+            <table  >
+                 <thead >
+                    <tr>
+                        <th style="width:80px">
+                            Approve
+                        </th>
+                         <th>
+                            Username
+                        </th>
+                        <th>
+                            Fullnames
+                        </th>
+                        <th style="width:60px">
+                           Created By
+                        </th>
+                         <th style="width:60px">
+                            Create Date
+                        </th>
+                        <th style="width:60px">
+                            Email1
+                        </th>
+                         <th style="width:60px">
+                            Email 2
+                        </th>
+                        <th style="width:80px">
+                            Mobile 1
+                        </th>
+                        <th style="width:80px">
+                          Mobile 2
+                        </th>
+                       
+                    </tr>
+					
+                </thead>
+                 <tbody>
+                        @for (int i = 0; i < listusers.Count; ++i)
+                        {
+                            var item = listusers[i];
+                            <tr>
+                             <td>@Html.ActionLink("Approve", "ApproveRegisteredUsers", new { id = @item["id"] })</td>
+                             <td>@item["username"]</td>
+                             <td>@item["fullnames"]</td>
+                             <td>@item["createby"]</td>
+                             <td>@item["createdate"]</td>
+                             <td>@item["email1"]</td>
+                             <td>@item["email2"]</td>
+                             <td>@item["mobile1"]</td>
+                             <td>@item["mobile2"]</td>
+                            </tr>
+							 
+                          }
+					   
+                 </tbody>
+				 
+           </table>
+		   <fieldset class="small">
+		   <input type="submit" value="Authorise" />
+		   </fieldset>
+		   
+		  
+           </div>
+        }   
+     
+	  
+      
+    }

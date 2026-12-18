@@ -1,0 +1,444 @@
+﻿@{
+    Layout = "~/Views/Shared/_BootstrapLayout1.cshtml";
+
+}
+
+
+@model TestNAVBAR.Models.ListDatabaseElements
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+    @using (Html.BeginForm())
+    {
+
+
+        var username = Session["phoneno"];
+        var shoppingloan = Session["shoppingloan"];
+
+        FormCollection collection = (FormCollection)ViewData["collection"];
+        TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+        List<Dictionary<string, object>> listusers = bp.LoanUsers360x(Session["phoneno"].ToString());
+        List<Dictionary<string, object>> listusers2 = bp.LoanUsers360xshopping(Session["phoneno"].ToString());
+        List<Dictionary<string, object>> listusers3 = bp.LoanUsers360xsummary(Session["phoneno"].ToString());
+        List<Dictionary<string, object>> listusers4 = bp.LoanUserscredit(Session["phoneno"].ToString());
+        List<Dictionary<string, object>> listusers5 = bp.smscount(Session["phoneno"].ToString());
+        List<Dictionary<string, object>> listusers7 = bp.LoansForReview360x(Session["phoneno"].ToString());
+        List<Dictionary<string, object>> listusers8 = bp.customeridno(Session["phoneno"].ToString());
+        List<Dictionary<string, object>> listusers9 = bp.clearedloans(Session["phoneno"].ToString());
+
+
+
+
+        Session["custidno"] = bp.getid(Session["phoneno"].ToString());
+
+
+       <h4 class="content-wrapper" style="padding-bottom:10px;text-decoration: underline;">Customer Mpesa No.:  @Session["phoneno"]</h4>
+    var results = bp.SMS360x(Session["phoneno"].ToString());
+    var res = results.Split('|');
+    Session["KCB"] = res[0];
+    Session["MPESA"] = res[1];
+    Session["EQUITY"] = res[2];
+
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+                <div class="message-info content-wrapper " style="color:red;border:none;">
+                    <ul>
+                        <li>@Html.Encode(item)</li>
+                    </ul>
+
+                </div>
+            }
+        }
+
+       
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
+
+        if (listusers != null && listusers.Count > 0)
+        {
+            <p style="margin-left:60px">BIO DATA.</p>
+            <div style="border: 1px solid;clear: both;margin: 0 auto;margin-left:60px;max-width:1228px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;">
+                  <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                        <thead>
+                              <tr>
+
+                                    <th>
+                                          First Name
+                                    </th>
+
+                                    <th>
+                                          Other Names
+                                    </th>
+                                    <th>
+                                          Email Address
+                                    </th>
+                                    <th>
+                                          Phone Number
+                                    </th>
+                                    <th>
+                                          Date of Birth
+                                    </th>
+                                    <th>
+                                          Gender
+                                    </th>
+                              </tr>
+                        </thead>
+                        <tbody>
+                              @for (int i = 0; i < listusers.Count; ++i)
+							  {
+									var item = listusers[i];
+                                    <tr>
+
+                                          <td>@item["firstname"]</td>
+                                          <td>@item["lastname"]</td>
+                                          <td>@item["emailaddress"]</td>
+                                          <td>@item["phonenumber"]</td>
+                                          <td>@item["dateofbirth"]</td>
+                                          <td>@item["gender"]</td>
+                                    </tr>
+							  }
+                        </tbody>
+                  </table>
+
+
+
+            </div>
+
+            if (listusers9 != null && listusers9.Count > 0)
+            {
+                <p style="margin-left:60px">LOANS SUMMARY CLEARED.</p>
+                <div style="border: 1px solid;clear: both;margin: 0 auto;margin-left:60px;max-width:1228px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;">
+                      <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                            <thead>
+                                  <tr>
+
+                                        <th>
+                                              shopping Loan
+                                        </th>
+                                        <th>
+                                              Cash Advance
+                                        </th>
+
+                                  </tr>
+                            </thead>
+                            <tbody>
+                                  @for (int i = 0; i < listusers9.Count; ++i)
+								  {
+										var item = listusers9[i];
+                                        <tr>
+
+                                              <td>@item["shopping"]</td>
+                                              <td>@item["cash"]</td>
+
+                                        </tr>
+								  }
+                            </tbody>
+                      </table>
+
+
+
+                </div>
+
+            }
+
+            //loans pending review
+
+            if (listusers3 != null && listusers3.Count > 0)
+            {
+                <p style="margin-left:60px">LOANS PENDING REVIEW</p>
+                <div style="border: 1px solid;clear: both;margin: 0 auto;margin-left:60px;max-width:1228px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;">
+                      <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                            <thead>
+                                  <tr>
+
+                                        <th>
+                                              Loans
+                                        </th>
+
+
+                                  </tr>
+                            </thead>
+                            <tbody>
+                                  @for (int i = 0; i < listusers3.Count; ++i)
+								  {
+										var item = listusers3[i];
+                                        <tr>
+
+                                              <td>@item["shoppingloan"]</td>
+
+
+                                        </tr>
+								  }
+                            </tbody>
+                      </table>
+
+
+
+                </div>
+
+            }
+
+
+
+            if (listusers3 != null && listusers3.Count > 0)
+            {
+                <p style="margin-left:60px">SMS SUMMARY.</p>
+                <div style="border: 1px solid;clear: both;margin: 0 auto;margin-left:60px;max-width:1228px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;">
+                      <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                            <thead>
+                                  <tr>
+
+                                        <th>
+                                              EQUITY
+                                        </th>
+                                        <th>
+                                              KCB
+                                        </th>
+                                        <th>
+                                              MPESA
+                                        </th>
+
+                                  </tr>
+                            </thead>
+                            <tbody>
+
+                                  <tr>
+                                        <td>@Session["KCB"]</td>
+                                        <td>@Session["MPESA"]</td>
+                                        <td>@Session["EQUITY"]</td>
+
+
+                                  </tr>
+
+                            </tbody>
+                      </table>
+
+                </div>
+
+            }
+
+
+            if (listusers2 != null && listusers2.Count > 0)
+            {
+                <p style="margin-left:60px">AGEING REPORT</p>
+                <div style="border: 1px solid;clear: both;margin: 0 auto;margin-left:60px;max-width:1228px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;">
+                      <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                            <thead>
+                                  <tr>
+
+                                        <th>
+                                              over 60 days
+                                        </th>
+                                        <th>
+                                              40 -59
+                                        </th>
+
+                                        <th>
+                                              0-40
+                                        </th>
+
+
+
+                                  </tr>
+                            </thead>
+                            <tbody>
+                                  @for (int i = 0; i < listusers2.Count; ++i)
+								  {
+										var item = listusers2[i];
+                                        <tr>
+
+                                              <td></td>
+                                              <td></td>
+                                              <td></td>
+
+                                        </tr>
+								  }
+                            </tbody>
+                      </table>
+
+
+
+                </div>
+
+            }
+            //to change after
+
+
+            if (listusers4 != null && listusers4.Count > 0)
+            {
+            <p style="margin-left:60px">CREDIT SCORE</p>
+            <div style="border: 1px solid;clear: both;margin: 0 auto;margin-left:60px;max-width:1228px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;">
+                  <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                        <thead>
+                              <tr>
+
+                                    <th>
+                                          Payment score
+                                    </th>
+
+                                    <th>
+                                          Avarage score
+                                    </th>
+
+                                    <th>
+                                          Mpesa score
+                                    </th>
+
+                                    <th>
+                                          deliquency status
+                                    </th>
+
+                                    <th>
+                                          deliquency status Code
+                                    </th>
+
+                                    <th>
+                                          CRB status
+                                    </th>
+                                    <th>
+                                          IPRS status
+                                    </th>
+
+
+                              </tr>
+                        </thead>
+                        <tbody>
+                              @for (int i = 0; i < listusers4.Count; ++i)
+							  {
+									var item = listusers4[i];
+                                    <tr>
+
+                                          <td>@item["paymentscore"]</td>
+                                          <td>@item["Avaragescore"]</td>
+                                          <td>@item["mpesascore"]</td>
+                                          <td>@item["deliquencystatusdescription"]</td>
+                                          <td>@item["deliquencystatuscode"]</td>
+                                          <td>@item["crbcreditscore"]</td>
+                                          <td>@item["iprscheckdescription"]</td>
+
+
+
+                                    </tr>
+							  }
+                        </tbody>
+                  </table>
+
+
+
+            </div>
+
+            }
+
+
+
+            if (listusers8 != null && listusers8.Count > 0)
+            {
+                <p style="margin-left:60px">CRB REQUEST</p>
+                <div style="border: 1px solid;clear: both;margin: 0 auto;margin-left:60px;max-width:1228px;padding-top: 10px;padding-left: 5px;padding-right: 5px;padding-bottom: 10px;">
+                      <table id="MyTable" class="display" cellspacing="0" width="1228px">
+                            <thead>
+                                  <tr>
+
+                                        <th>
+                                              ID
+                                        </th>
+
+                                        <th>
+                                              Data Scrub
+                                        </th>
+
+                                        <th>
+                                              Credit Report
+                                        </th>
+
+
+
+
+                                  </tr>
+                            </thead>
+                            <tbody>
+                                  @for (int i = 0; i < listusers8.Count; ++i)
+								  {
+										var item = listusers8[i];
+                                        <tr>
+                                              @*@Session["customeridno"]=@item["id"].ToString();*@
+                                              <td>@item["id"]</td>
+                                              <td> <a href="#" onclick="DataScrub();" return false;">get</a> </td>
+                                              <td> <a href="#" onclick="Datacrb();" return false;">get</a> </td>
+
+                                        </tr>
+								  }
+                            </tbody>
+                      </table>
+
+
+
+                </div>
+
+            }
+
+
+
+
+
+        }
+
+
+        <script>
+  function DataScrub() {
+    $.ajax({
+        type: "POST",
+        url: "/Loans/getscrub",
+        async: true,
+        success: function (msg) {
+            ServiceSucceeded(msg);
+        },
+        error: function () {
+            return "error";
+        }
+    });
+}
+        </script>
+
+
+
+        <script>
+  function Datacrb() {
+    $.ajax({
+        type: "POST",
+        url: "/Loans/getscrb",
+        async: true,
+        success: function (msg) {
+            ServiceSucceeded(msg);
+        },
+        error: function () {
+            return "error";
+        }
+    });
+}
+        </script>
+
+    }

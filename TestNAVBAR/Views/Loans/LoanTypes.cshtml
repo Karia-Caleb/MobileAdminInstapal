@@ -1,0 +1,111 @@
+﻿<h4 class="content-wrapper" style="padding-bottom:11px">Register Loan Types: @ViewData["recordid"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+
+<script language="javascript" type="text/javascript">
+  function Remove_ScrollBars(){
+  document.documentElement.style.overflow = 'hidden';  // firefox, chrome
+  document.body.scroll = "no"; // ie only
+  }
+
+  window.onload=Remove_ScrollBars();
+  function Postsubmit() {
+  var result = confirm("Are you sure you want to create the LoanType?");
+  if (result) {
+  return true;
+  } else {
+  return false;
+  }
+  }
+</script>
+@using (Html.BeginForm())
+{
+
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Details Capture</legend>
+            <p>
+
+                <label>Loan Type</label>
+                @Html.TextBox("loantype", @ViewData["loantype"])
+                <label></label>
+
+         
+                <label>Loan Code</label>
+                @Html.TextBox("loancode", @ViewData["loancode"])
+                <label></label>
+
+            </p>
+            <p>
+                <br></br>
+                <label>Interest Rate(%)</label>
+                @Html.TextBox("interestrate", @ViewData["interestrate"])
+                <label></label>
+                <label>Repayment Period</label>
+                @Html.TextBox("repaymentperiod", @ViewData["repaymentperiod"])
+                <label></label>
+
+            </p>         
+            <p>
+                <br></br>
+                <label>Minimum Amount</label>
+                @Html.TextBox("minamount", @ViewData["minamount"])
+                <label></label>  
+                <label>Maximum Amount</label>
+                @Html.TextBox("maxamount", @ViewData["maxamount"])
+                <label></label>
+             
+            </p>
+       
+            <p>
+                <br></br>
+                <input name="Approve" type="submit" value="Create" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+
+        </fieldset>
+
+
+    </div>
+
+
+
+}
+

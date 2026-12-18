@@ -1,0 +1,28 @@
+﻿@{
+    //Layout = null;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model TestNAVBAR.Models.CardRequestB
+
+<legend><h4>One Time Login Password</h4></legend><br>
+
+    @using (Html.BeginForm())
+    {
+     FormCollection collection = (FormCollection)ViewData["collection"];
+     @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info">
+	<br>
+      <fieldset>
+        <legend>Provide the OTP send to your email or Phone</legend>
+         <p>
+             <label>One Time Password:</label>
+                @Html.TextBox("otpassword", @ViewData["otpassword"])</p><p>
+          <br></br><br></br>
+          <input type="submit" value="Proceed" /></p>
+     </fieldset>
+   </div>
+   <br></br>
+        <div>&nbsp</div>
+   }

@@ -1,0 +1,79 @@
+﻿@model TestNAVBAR.Models.ListDatabaseElements
+
+<h4 class="content-wrapper"  style="padding-bottom:10px">User to Approve</h4>
+
+    @using (Html.BeginForm())
+    {
+        
+     FormCollection collection = (FormCollection)ViewData["collection"];
+     TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+     List<Dictionary<string, object>> listusers = bp.RegisteredUsers;
+     @Html.AntiForgeryToken()
+     @Html.ValidationSummary(true)
+     
+        if (listusers != null && listusers.Count > 0)
+        {
+              <div class="message-info content-wrapper">
+            <table>
+                 <thead>
+                    <tr>
+					<th>
+                         Select   
+                        </th>
+                        <th>
+                            FirstName
+                        </th>
+                        <th>
+                            LastName
+                        </th>
+                        <th>
+                            EmailAddress
+                        </th>
+                        <th>
+                            PhoneNumber
+                        </th>
+                        <th>
+                            Gender
+                        </th>
+                        <th>
+                            DOB
+                        </th>
+                        <th>
+                            ID or PP
+                        </th>
+                        <th>
+                            Car Reg No.
+                        </th>
+                        <th>
+                            Date Created
+                        </th>
+                    </tr>
+                </thead>
+                 <tbody>
+                        @for (int i = 0; i < bp.RegisteredUsers.Count; ++i)
+                        {
+
+                            var item = bp.RegisteredUsers[i];
+                            <tr>
+                             @*<td>@Html.CheckBox("approveuser", new { id = @item["userid"] })</td>*@
+                             <td>@Html.ActionLink("Authorise", "RegisteredUsersApprove", new { id = @item["userid"] })</td>
+                                <td>@item["firstname"]</td>
+                                <td>@item["lastname"]</td>
+                                <td>@item["emailaddress"]</td>
+                                <td>@item["phonenumber"]</td>
+                                <td>@item["gender"]</td>
+                                <td>@item["dateofbirth"]</td>
+                                <td>@item["idorpp"]</td>
+                                <td>@item["vrno"]</td>
+                                <td>@item["datecreated"]</td>
+                            </tr>
+                        }
+                 </tbody>
+           </table>
+		    <fieldset class="small">
+		   <input type="submit" value="Authorise" />
+		   </fieldset>
+           </div>
+        }   
+     <br></br>
+    }

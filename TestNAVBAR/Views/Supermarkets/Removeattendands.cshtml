@@ -1,0 +1,83 @@
+﻿
+<h4 class="content-wrapper" style="padding-bottom:10px">Modify branch: @ViewData["ID"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to modify the branch? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    ViewData["ID"] = Session["bid"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Remove</legend>
+            <p>
+                @Html.Hidden("id", @ViewData["ID"])
+                
+            </p>
+
+            <p>
+                <label>Attendant Name1</label>
+                @Html.TextBox("attendantbame", @ViewData["attendantbame"])
+                <label></label>
+            </p>
+            <p>
+                <br><br />
+                <label>Attendant Phone1</label>
+                @Html.TextBox("attendantphone", @ViewData["attendantphone"])
+                <label></label>
+            </p>
+
+
+            <p>
+                <br><br />
+                <label>Attendant Name2</label>
+                @Html.TextBox("attendantbame1", @ViewData["attendantbame1"])
+                <label></label>
+            </p>
+            <p>
+                <br><br />
+                <label>Attendant Phone2</label>
+                @Html.TextBox("attendantphone1", @ViewData["attendantphone1"])
+                <label></label>
+            </p>
+
+            <p>
+                <br></br>
+                <input name="Approve" type="submit" value="Approve" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+
+
+}
+

@@ -1,0 +1,53 @@
+﻿<h4 class="content-wrapper" style="padding-bottom:10px">Disbursed SalaryAdvance Details: @ViewData["id"]</h4>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to approve the User? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Admin User Approval</legend>
+
+
+            @Html.Hidden("id", @ViewData["id"])
+            <p>
+                <label>Borrower Phone</label>
+                @Html.TextBox("borrowerphone", @ViewData["borrowerphone"], new { @readonly = "readonly" })
+                <label></label>
+
+                <label>Employer Name</label>
+                @Html.TextBox("employername", @ViewData["employername"], new { @readonly = "readonly" })
+            </p> <p>
+                <br></br>
+                <label>Loan Amount</label>
+                @Html.TextBox("loanamount", @ViewData["loanamount"], new { @readonly = "readonly" })
+                <label></label>
+                <label>Net Amount</label>
+                @Html.TextBox("netamount", @ViewData["netamount"], new { @readonly = "readonly" })
+            </p><p>
+                <br></br>
+                <label>Base Amount</label>
+                @Html.TextBox("baseamount", @ViewData["baseamount"], new { @readonly = "readonly" })
+                <label></label>
+              
+            </p>
+            @*<p>
+                <br></br>
+                <input name="Approve" type="submit" value="Approve" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>*@
+        </fieldset>
+    </div>
+
+
+}
+

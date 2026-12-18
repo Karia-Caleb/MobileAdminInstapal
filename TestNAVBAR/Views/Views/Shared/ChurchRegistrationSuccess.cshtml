@@ -1,0 +1,19 @@
+﻿
+<h4 class="content-wrapper">Transaction Booking T24</h4>
+
+    @using (Html.BeginForm())
+    {
+     FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    <div class="message-info content-wrapper">
+      <fieldset>
+
+        <legend >Message:</legend>
+             <label style="width:100%">Details created or updated sucessfully.</label>
+       </fieldset>
+   </div>
+        <div>&nbsp</div>
+<br /><br /><br /><br /><br /><br /><br /><div></div><br />
+   }
+   

@@ -1,0 +1,238 @@
+﻿
+@model TestNAVBAR.Models.ListDatabaseElements
+<h4 class="content-wrapper" style="padding-bottom:11px">Create New Stock: @ViewData["recordid"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+
+<script type="text/javascript" src="https://code.jquery.com/jquery-1.12.3.js"></script>
+<script type="text/javascript" src="https://cdn.datatables.net/1.10.12/js/jquery.dataTables.min.js"></script>
+
+<script language="javascript" type="text/javascript">
+
+$(document).ready(function() {
+    $('#MyTable').DataTable( {
+        initComplete: function () {
+            this.api().columns().every( function () {
+                var column = this;
+                var select = $('<select><option value=""></option></select>')
+                    .appendTo( $(column.footer()).empty() )
+                    .on( 'change', function () {
+                        var val = $.fn.dataTable.util.escapeRegex(
+                            $(this).val()
+                        );
+                //to select and search from grid
+                        column
+                            .search( val ? '^'+val+'$' : '', true, false )
+                            .draw();
+                    } );
+
+                column.data().unique().sort().each( function ( d, j ) {
+                    select.append( '<option value="'+d+'">'+d+'</option>' )
+                } );
+            } );
+        }
+    } );
+} );
+</script>
+
+<script language="javascript" type="text/javascript">
+
+  function Remove_ScrollBars(){
+  document.documentElement.style.overflow = 'hidden';  // firefox, chrome
+  document.body.scroll = "no"; // ie only
+  }
+
+  //window.onload=Remove_ScrollBars();
+  function Postsubmit() {
+  var result = confirm("Are you sure you want to create the supermarket?");
+  if (result) {
+  return true;
+  } else {
+  return false;
+  }
+  }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+    List<Dictionary<string, object>> listusers = bp.Supermarket_Stockdates;
+
+    List<string> errors = (List<string>)ViewData["ModelErrors"];
+    ViewData["ModelErrors"] = null;
+
+    if (errors != null)
+    {
+        for (int i = 0; i < errors.Count; ++i)
+        {
+            var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Search Criteria</legend>
+
+            <p>
+                <br></br>
+                <label>Description</label>
+                @Html.TextBox("mpesano", @ViewData["mpesano"])
+            </p>
+
+            <p>
+                <br></br>
+                <label>Vendor</label>
+                @Html.DropDownList("Vendor_s", bp.vendor_stocklist, new { @onchange = "ChangeCallback(this.value);" })
+            </p>
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="approve" type="submit" value="Search" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+                @*<input name="print" type="submit" value="Print" id="printButton" onclick="javascript:return Postsubmit();" />*@
+            </p>
+        </fieldset>
+    </div>
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Create STock</legend>
+            <p>
+
+                <label>ItemNo</label>
+                @Html.TextBox("ItemNo", @ViewData["ItemNo"])
+                <label></label>
+            </p>
+            <p>
+                <br><br />
+                <label>Description</label>
+                @Html.TextBox("Description", @ViewData["Description"])
+                <label></label>
+            </p>
+
+            @*<p>
+                    <br><br />
+                    <label>Vendor</label>
+                    @Html.TextBox("Vendor", @ViewData["Vendor"])
+                    <label></label>
+                </p>*@
+
+            <p>
+                <br><br />
+                <label>Vendor</label>
+                @Html.DropDownList("Vendor", bp.vendor_stocklist, new { @onchange = "ChangeCallback(this.value);" })
+                <label></label>
+            </p>
+            <p>
+                <br><br />
+                <label>Contact</label>
+                @Html.TextBox("Contact", @ViewData["Contact"])
+                <label></label>
+            </p>
+
+
+            <p>
+                <br><br />
+                <label>Discount</label>
+                @Html.TextBox("Discount", @ViewData["Discount"])
+                <label></label>
+            </p>
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="Approve" type="submit" value="Create" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+
+        </fieldset>
+    </div>
+
+
+    if (listusers != null && listusers.Count > 0)
+    {
+        <div class="message-info content-wrapper">
+            <table id="MyTable" class="display" cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th>
+                            Modify Stock
+                        </th>
+
+                        <th>
+                            Delete Stock
+                        </th>
+
+                        <th>
+                            ItemNo
+                        </th>
+                        <th>
+                            Description
+                        </th>
+                        <th>
+                            Vendor
+                        </th>
+                        <th>
+                            Contact
+                        </th>
+                        <th>
+                            Discount
+                        </th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < listusers.Count; ++i)
+                    {
+                        var item = listusers[i];
+                        <tr>
+                            <td>@Html.ActionLink("modifystock", "modifystock", new { id = @item["ItemNo"] })</td>
+                            <td>@Html.ActionLink("deletestock", "deletestock", new { id = @item["ItemNo"] })</td>
+                            <td>@item["ItemNo"]</td>
+                            <td>@item["Description"]</td>
+                            <td>@item["Vendor"]</td>
+                            <td>@item["Contact"]</td>
+                            <td>@item["Discount"]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @*<fieldset class="small">
+                  <input type="submit" value="Authorise" />
+                </fieldset>*@
+        </div>
+    }
+
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+    <br></br>
+}
+

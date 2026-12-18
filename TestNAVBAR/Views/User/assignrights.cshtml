@@ -1,0 +1,184 @@
+﻿<h4 class="content-wrapper" style="padding-bottom:10px">UserRights: @ViewData["recordid"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to assign rights to the User? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+    FormCollection collection = (FormCollection)ViewData["collection"];
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+    TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+
+    var results = bp.getuserights(Session["rightsusername"].ToString());
+    var res = results.Split('|');
+    Session["userlevel"] = res[0];
+    Session["clientregister"] = res[1];
+    Session["parameters"] = res[2];
+    Session["accounts"] = res[3];
+    Session["salaryadv"] = res[4];
+
+
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Admin User Rights</legend>
+
+
+            @Html.Hidden("id", @ViewData["id"])
+            <p>
+                <label>Username</label>
+                @Html.TextBox("username", @ViewData["username"], new { @readonly = "readonly" })
+                <label></label>
+
+                <label>Full Names</label>
+                @Html.TextBox("fullnames", @ViewData["fullnames"], new { @readonly = "readonly" })
+            </p> <p>
+                <br></br>
+                <label>Create By</label>
+                @Html.TextBox("createby", @ViewData["createby"], new { @readonly = "readonly" })
+                <label></label>
+                <label>Create Date</label>
+                @Html.TextBox("createdate", @ViewData["createdate"], new { @readonly = "readonly" })
+            </p><p>
+                <br></br>
+                <label>Email 1</label>
+                @Html.TextBox("email1", @ViewData["email1"], new { @readonly = "readonly" })
+                <label></label>
+                <label>Email 2</label>
+                @Html.TextBox("email2", @ViewData["email2"], new { @readonly = "readonly" })
+            </p><p>
+                <br></br>
+                <label>Mobile 1</label>
+                @Html.TextBox("mobile1", @ViewData["mobile1"], new { @readonly = "readonly" })
+                <label></label>
+                <label>Mobile 2</label>
+                @Html.TextBox("mobile2", @ViewData["mobile2"], new { @readonly = "readonly" })
+            </p>
+            <p>
+                <br></br>
+                <label>Admin</label>
+                @if(@Session["userlevel"].ToString()=="admin"){
+                @Html.CheckBox("admin", true , new { @onchange = "ChangeCallback(this.value);" })
+                }
+
+                else
+                {
+
+                    @Html.CheckBox("admin", false, new { @onchange = "ChangeCallback(this.value);" })
+                }
+
+
+                <br></br>
+                <label>can view client register</label>
+                
+
+                @if (@Session["clientregister"].ToString() == "1")
+                {
+                    @Html.CheckBox("clientregister", true, new { @onchange = "ChangeCallback(this.value);" })
+                }
+
+                else
+                {
+
+                    @Html.CheckBox("clientregister", false, new { @onchange = "ChangeCallback(this.value);" })
+                }
+
+
+                </p>
+
+           
+
+            <p>
+                <br></br>
+                <label>can view parameters</label>
+                
+
+                @if (@Session["parameters"].ToString() == "1")
+                {
+                   @Html.CheckBox("parameters", true, new { @onchange = "ChangeCallback(this.value);" })
+                }
+
+                else
+                {
+
+                    @Html.CheckBox("parameters", false, new { @onchange = "ChangeCallback(this.value);" })
+                }
+            </p>
+
+            <p>
+                <br></br>
+                <label>can view accounts</label>
+                
+
+                @if (@Session["accounts"].ToString() == "1")
+                {
+                    @Html.CheckBox("accounts", true, new { @onchange = "ChangeCallback(this.value);" })
+                }
+
+                else
+                {
+
+                   @Html.CheckBox("accounts", false, new { @onchange = "ChangeCallback(this.value);" })
+                }
+            </p>
+
+            <p>
+                <br></br>
+                <label>can view salaryadvance</label>
+
+             
+                @if (@Session["salaryadv"].ToString() == "1")
+                {
+                    @Html.CheckBox("salaryadvance", true, new { @onchange = "ChangeCallback(this.value);" })
+                }
+
+                else
+                {
+
+                    @Html.CheckBox("salaryadvance", false, new { @onchange = "ChangeCallback(this.value);" })
+                }
+            </p>
+
+
+           
+            
+
+
+              <p>
+                <br></br>
+                <input name="Approve" type="submit" value="Assign Rights" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+        </fieldset>
+    </div>
+
+
+}
+

@@ -1,0 +1,111 @@
+﻿
+@model TestNAVBAR.Models.ListDatabaseElements
+<h4 class="content-wrapper" style="padding-bottom:11px">Supermarket Market Attendands: @ViewData["id"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+
+  function Remove_ScrollBars(){
+  document.documentElement.style.overflow = 'hidden';  // firefox, chrome
+  document.body.scroll = "no"; // ie only
+  }
+
+  //window.onload=Remove_ScrollBars();
+  function Postsubmit() {
+  var result = confirm("Are you sure you want to create the Branch?");
+  if (result) {
+  return true;
+  } else {
+  return false;
+  }
+  }
+</script>
+@using (Html.BeginForm())
+            {
+
+                var supermarkercode = Session["id"];
+                FormCollection collection = (FormCollection)ViewData["collection"];
+                TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+                List<Dictionary<string, object>> listusers = bp.Supermarket_attendands(supermarkercode.ToString());
+
+                List<string> errors = (List<string>)ViewData["ModelErrors"];
+                ViewData["ModelErrors"] = null;
+                ViewData["supermarketcode"] = supermarkercode;
+
+                if (errors != null)
+                {
+                    for (int i = 0; i < errors.Count; ++i)
+                    {
+                        var item = errors[i];
+            <div class="message-info content-wrapper " style="color:red;border:none;">
+                <ul>
+                    <li>@Html.Encode(item)</li>
+                </ul>
+
+            </div>
+        }
+    }
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <div class="message-info content-wrapper">
+        <fieldset>
+            <legend>Create Attendand</legend>
+            <p>
+                <label>Attendant Name1</label>
+                @Html.TextBox("attendantbame", @ViewData["attendantbame"])
+                <label></label>
+            </p>
+            <p>
+                <br><br />
+                <label>Attendant Phone1</label>
+                @Html.TextBox("attendantphone", @ViewData["attendantphone"])
+                <label></label>
+            </p>
+
+
+            <p>
+                <br><br />
+                <label>Attendant Name2</label>
+                @Html.TextBox("attendantbame1", @ViewData["attendantbame1"])
+                <label></label>
+            </p>
+            <p>
+                <br><br />
+                <label>Attendant Phone2</label>
+                @Html.TextBox("attendantphone1", @ViewData["attendantphone1"])
+                <label></label>
+            </p>
+
+            <p>
+                <br></br>
+                <legend>Actions</legend>
+                <input name="Approve" type="submit" value="Add" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+            </p>
+
+        </fieldset>
+    </div>
+
+
+   
+}
+

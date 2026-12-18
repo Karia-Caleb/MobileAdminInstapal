@@ -1,0 +1,137 @@
+﻿<h4 class="content-wrapper" style="padding-bottom:10px">Approve Employer: @ViewData["recordid"]</h4>
+
+<script language="javascript" type="text/javascript">
+
+var t;
+window.onload=resetTimer;
+document.onkeypress=resetTimer;
+
+function logout()
+{
+	//alert(" You are now logged out.")
+	location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+
+
+        }
+        function resetTimer()
+        {
+        clearTimeout(t);
+         t = setTimeout(logout, 1200000) //logs out in 10 min
+}
+
+</script>
+<script language="javascript" type="text/javascript">
+      function Postsubmit() {
+          var result = confirm("Are you sure you want to approve the Employer? ");
+          if (result) {
+              return true;
+          } else {
+              return false;
+          }
+      }
+</script>
+@using (Html.BeginForm())
+{
+	  FormCollection collection = (FormCollection)ViewData["collection"];
+      @Html.AntiForgeryToken()
+      @Html.ValidationSummary(true)
+      <div class="message-info content-wrapper">
+            <fieldset>
+                  <legend>Admin User Approval</legend>
+
+
+                  @Html.Hidden("id", @ViewData["id"])
+                  <p>
+                        <label>Company Name</label>
+                        @Html.TextBox("companyname", @ViewData["companyname"], new { @readonly = "readonly" })
+                        <label></label>
+
+                        <label>Website</label>
+                        @Html.TextBox("website", @ViewData["website"], new { @readonly = "readonly" })
+                  </p> <p>
+                        <br></br>
+                        <label>Create By</label>
+                        @Html.TextBox("createby", @ViewData["createby"], new { @readonly = "readonly" })
+                        <label></label>
+                        <label>Create Date</label>
+                        @Html.TextBox("createdate", @ViewData["createdate"], new { @readonly = "readonly" })
+                  </p><p>
+                        <br></br>
+                        <label>Contact</label>
+                        @Html.TextBox("HRcontact", @ViewData["HRcontact"], new { @readonly = "readonly" })
+                        <label></label>
+                        <label>HR email</label>
+                        @Html.TextBox("HRemail", @ViewData["HRemail"], new { @readonly = "readonly" })
+                  </p><p>
+                        <br></br>
+                        <label>Physical Address</label>
+                        @Html.TextBox("Physicaladdress", @ViewData["Physicaladdress"], new { @readonly = "readonly" })
+                        <label></label>
+                        <label>Collection Fee</label>
+                        @Html.TextBox("Collectionfee", @ViewData["Collectionfee"], new { @readonly = "readonly" })
+                  </p>
+
+                  <p>
+                        <br></br>
+                        <label>Collection Account</label>
+                        @Html.TextBox("CollectionAccount", @ViewData["CollectionAccount"], new { @readonly = "readonly" })
+                        <label></label>
+                        <label>Company Account No</label>
+                        @Html.TextBox("companyAccount", @ViewData["companyAccount"], new { @readonly = "readonly" })
+                  </p>
+
+                  <p>
+                        <br></br>
+                  <p>
+                        <br></br>
+                        <label>Salary Date</label>
+
+
+                        @Html.TextBox("ExpectedSalaryDate", @ViewData["ExpectedSalaryDate"], new { @readonly = "readonly" })
+                        <label></label>
+                  </p>
+                  <p>
+                        <label></label>
+                        <label>Phone Number</label>
+                        @Html.TextBox("phoneno", @ViewData["phoneno"], new { @readonly = "readonly" })
+                  </p>
+
+                  <p>
+                        <label></label>
+                        <label>Can Process Salary</label>
+                        @if (@Session["CanprocessSalary"].ToString() == "1")
+						{
+                              @Html.CheckBox("CanprocessSalary", true, new { @onchange = "ChangeCallback(this.value);" })
+						}
+
+						else
+						{
+
+                              @Html.CheckBox("CanprocessSalary", false, new { @onchange = "ChangeCallback(this.value);" })
+						}
+
+                  </p>
+                  <p>
+                        <label></label>
+                        <label>Active</label>
+                        @if (@Session["active"].ToString() == "1")
+						{
+                              @Html.CheckBox("active", true, new { @onchange = "ChangeCallback(this.value);" })
+						}
+
+						else
+						{
+
+                              @Html.CheckBox("active", false, new { @onchange = "ChangeCallback(this.value);" })
+						}
+                  </p>
+                  <p>
+                        <br></br>
+                        <input name="Approve" type="submit" value="Approve" id="AuthoriseButton" onclick="javascript:return Postsubmit();" />
+                  </p>
+            </fieldset>
+      </div>
+
+
+}
+

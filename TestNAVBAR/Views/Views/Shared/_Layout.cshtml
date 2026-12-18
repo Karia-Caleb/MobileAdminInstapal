@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="utf-8" />
+        <title>@ViewBag.Title - Finsol Sacco Solution</title>
+        <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+        <meta name="viewport" content="width=device-width" />
+	<link href="~/Content/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Content/bootstrap-responsive.min.css" rel="stylesheet">
+       @Styles.Render("~/Content/css")
+        @Scripts.Render("~/bundles/modernizr")
+
+</head>
+<body>
+    <div class="container well">
+        <header>
+		<div  style='color:white;font-size:24px;font-style:bold;float-left'>
+<div class="content-wrapper">
+		
+           </div>
+<img class="logo" src="~/images/banner.png" >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Sacco Solution</div>
+</header>
+       <div class="content-wrapper">
+		 </div>
+			
+                </div>
+            </div>
+        </div>
+        <div id="body">
+		<section class="content-wrapper main-content clear-fix">
+                @RenderBody()
+            </section>
+        </div>
+        <!-- /container -->
+       
+    </div>
+	</div>
+	</div>
+	 
+		 <!-- Le javascript
+    ================================================== -->
+        <!-- Placed at the end of the document so the pages load faster -->
+        @Scripts.Render("~/bundles/jquery")
+       <script src="~/Scripts/bootstrap.min.js"></script>
+        @RenderSection("scripts", required: false)
+		<!--<footer style="position:fixed;background-color:#125F12;bottom:0px;left:0px;right:0px;margin-bottom:0px;height:70px">
+           <div class="content-wrapper">
+                <div class="float-left">
+                    <p style='color: white;padding-top:30px;font-size:18px'>Powered by Finsol Technologies. Copyright &copy; @DateTime.Now.Year </p>
+                </div>
+				<div class="float-right">
+                    <p style='color: white;padding-top:30px;padding-left:60px;font-size:18px'>    <img class="logo" src="~/Content/images/finlogo.png" height="100" width="120"></p>
+                </div>
+            </div> 
+        </footer>-->
+		</body>
+		</html>
+		 

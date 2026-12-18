@@ -1,0 +1,35 @@
+﻿@model TestNAVBAR.Models.RegisterModel
+
+@{
+    ViewBag.Title = "Register";
+}
+
+< hgroup class="title">
+    <h1>@ViewBag.Title.</h1>
+    <h2>Create a new account.</h2>
+</hgroup>
+
+@using (Html.BeginForm()) {
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary()
+
+
+    <fieldset class="small">
+     <legend>Users</legend>
+
+        <script type="text/javascript">
+            $(document).ready(function () {
+                $(".Branchesstable").dataTable();
+            });
+        </script>
+         <table cellspacing='1' class='tablesorter Branchesstable' id='Branchesstable'>
+            <thead>
+            </thead>            
+        </table>
+   
+    </fieldset>    
+
+}
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

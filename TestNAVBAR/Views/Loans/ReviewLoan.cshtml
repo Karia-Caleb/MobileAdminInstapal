@@ -1,0 +1,188 @@
+﻿                            <h4 class="content-wrapper" style="padding-bottom:11px">Review Loan: @ViewData["recordid"]</h4>
+
+                            <script language="javascript" type="text/javascript">
+
+                            var t;
+                            window.onload=resetTimer;
+                            document.onkeypress=resetTimer;
+C:\Demabio\INSTAPAL_WORKING\AdminPortal\TestNAVBAR\Views\Loans\ReviewLoan.cshtml
+                            function logout()
+                            {
+	                            //alert(" You are now logged out.")
+	                            location.href = 'http://41.215.87.237:30001/Salary/Account/Login'
+    
+                                    }
+                                    function resetTimer()
+											{
+                                    clearTimeout(t);
+                                     t = setTimeout(logout, 1200000) //logs out in 10 min
+                            }
+
+                            </script>
+                            <script language="javascript" type="text/javascript">
+
+                                  //function Postsubmit() {
+                                  //    var result = confirm("Are you sure you want to review the loan? If yes ,please indicate the reason(s) below for approving/rejecting this particular amount.");
+                                  //    var retVal = prompt("Enter your reasons here : ", "")
+                                  //    $(document).ready(function () {
+
+                                  //        $('#retVal').focus(function () {
+                                  //            $(this).attr('rows', '4');
+                                  //        });
+                                //    });
+
+         
+                                        function getValue(){
+                                           var retVal = prompt("Are you sure you want to approve/reject this particular amount ?Enter your Reasons for approval/Rejection  here: ", "Please enter your reasons here");
+                                           //document.write("You have entered : " + retVal);
+
+                                      if (result) {
+                                          return true;
+                                      } else {
+                                          return false;
+                                      }
+                                  }
+      
+                            </script>
+                            @using (Html.BeginForm())
+                            {
+                                FormCollection collection = (FormCollection)ViewData["collection"];
+                                TestNAVBAR.Models.ListDatabaseElements bp = new TestNAVBAR.Models.ListDatabaseElements();
+
+                                List<string> errors = (List<string>)ViewData["ModelErrors"];
+                                ViewData["ModelErrors"] = null;
+
+                                //var results = bp.getpaymentscore(Session["phoneno"].ToString());
+
+                                //Session["payscore"] = results;
+   
+
+                                if (errors != null)
+                                {
+                                    for (int i = 0; i < errors.Count; ++i)
+                                    {
+                                        var item = errors[i];
+                                        <div class="message-info content-wrapper " style="color:red;border:none;">
+                                            <ul>
+                                                <li>@Html.Encode(item)</li>
+                                            </ul>
+
+                                        </div>
+                                    }
+                                }
+                                @Html.AntiForgeryToken()
+                                @Html.ValidationSummary(true)
+                                var results = bp.getloanexcessamt(Session["userphonex2"].ToString());
+
+                                Session["overpayment"] = results;
+
+                                //----------------------------
+
+
+
+                                <div class="message-info content-wrapper">
+                                    <fieldset>
+                                        <legend>Review Loan</legend>
+
+                                        <p>
+                                            @Html.Hidden("id", @ViewData["id"])
+                                            <label>First Name</label>
+                                            @Html.TextBox("firstname", @ViewData["firstname"], new { @readonly = "readonly" })
+              
+                                            <label>Other Names</label>
+                                            @Html.TextBox("lastname", @ViewData["lastname"], new { @readonly = "readonly" })
+                                        </p>
+										  <p>
+                                            
+                                            <label>ID Number</label>
+                                            @Html.TextBox("idno", @ViewData["idno"], new { @readonly = "readonly" })
+              
+                                            <label>Phone Number</label>
+                                            @Html.TextBox("phonenumber", @ViewData["phonenumber"], new { @readonly = "readonly" })
+                                        </p>
+
+                                        <p>
+                                            <br></br>
+                                            <label>Borrow Date</label>
+                                            @Html.TextBox("borrowdate", @ViewData["borrowdate"], new { @readonly = "readonly" })
+                                            <label>Mpesa Avg</label>
+                                            @Html.TextBox("mpesaavg", @ViewData["mpesaavg"], new { @readonly = "readonly" })
+                                        </p>
+                                        <p>
+                                            <br></br>
+                                            <label>CRB Status</label>
+                                            @Html.TextBox("deliquencystatusdescription", @ViewData["deliquencystatusdescription"], new { @readonly = "readonly" })
+                                            <label>CRB Code</label>
+                                            @Html.TextBox("deliquencystatuscode", @ViewData["deliquencystatuscode"], new { @readonly = "readonly" })
+                                        </p>
+                                        <p>
+                                            <br></br>
+                                            <label>Payment Score</label>
+                                            @Html.TextBox("paymentscore", Session["payscore"], new { @readonly = "readonly" })
+                                            <label>Amount Applied</label>
+                                            @Html.TextBox("principle", @ViewData["principle"], new { @readonly = "readonly" })
+                                        </p>
+                                        <p>
+                                        <br></br>
+                                        <label>Interest Amount</label>
+                                        @Html.TextBox("interestamount", @ViewData["interestamount"], new { @readonly = "readonly" })
+                                        <label>Loan Amount</label>
+                                        @Html.TextBox("loanamount", @ViewData["loanamount"], new { @readonly = "readonly" })
+                                        <label>Previous Loan Overpayment</label>
+                                        @Html.TextBox("overpayment", @Session["overpayment"], new { @readonly = "readonly" })
+
+
+                                    </p>
+                                        <p>
+                                            <br></br>
+                                            <label>Rate Applied</label>
+                                            @Html.TextBox("rateapplied", @ViewData["rateapplied"], new { @readonly = "readonly" })
+                                            <label>Repay period</label>
+                                            @Html.TextBox("repayperiod", @ViewData["repayperiod"], new { @readonly = "readonly" })
+                                        </p>
+                                        <p>
+                                            <br></br>
+                                            <label> Loan Code</label>
+                                            @Html.TextBox("loancode", @ViewData["loancode"], new { @readonly = "readonly" })           
+                                            <label> Loan Type</label>
+                                            @Html.TextBox("loantype", @ViewData["loantype"], new { @readonly = "readonly" })             
+                                        </p>
+                                        <p>
+                                            <br></br>
+                                            <label> Loan Ref</label>
+                                            @Html.TextBox("loanref", @ViewData["loanref"], new { @readonly = "readonly" })
+                
+                                            <label> Device Name</label>
+                                            @Html.TextBox("devicename", @ViewData["devicename"], new { @readonly = "readonly" })
+                                        </p>
+                                        <br></br>
+                                        <p>
+                                            <br></br>
+                                            <label> Admin Fee</label>
+                                            @Html.TextBox("adminfee", @ViewData["adminfee"], new { @readonly = "readonly" })                
+                            </p>
+
+            
+                                        <p>
+                                            <br><br/>
+                
+                                            <label>Review Amount</label>
+                                            @Html.TextBox("reviewamount")
+                                            @*<label> CallLogs Link</label>
+                                            @Html.TextBox("callLogs", @ViewData["calllogs"])*@
+
+               
+                                       </p>
+                                        <p>
+                                            <br></br>
+                                            <input name="Approve" type="submit" value="Approve" id="AuthoriseButton" onclick="javascript:return getValue();" />
+                                            <input name="Reject" type="submit" value="Reject" id="AuthoriseButton" onclick="javascript:return getValue();" />
+                                            <input type="Button" value="sendsms to client" onclick="window.location.href='@Url.Action("SendMessagephone_loans",new {myParam = @ViewData["phonenumber"]})'" style=" font-size:" 1.2em" />
+                                        </p>
+                                    </fieldset>
+                                </div>
+
+
+
+                            }
+
